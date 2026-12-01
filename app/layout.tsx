@@ -4,23 +4,29 @@ import { ThemeProvider } from "../components/theme-provider";
 import { TooltipProvider } from "../components/ui/tooltip";
 import { SmoothCursor } from "../components/ui/smooth-cursor";
 import { cn } from "../lib/utils";
-import { Inter as FontSans, Plus_Jakarta_Sans as FontDashboard, JetBrains_Mono as FontMono } from "next/font/google";
+import {
+  Plus_Jakarta_Sans as FontSans,
+  Newsreader as FontSerif,
+  IBM_Plex_Mono as FontMono,
+} from "next/font/google";
 import { DATA } from "../lib/data/resume";
 
 const fontSans = FontSans({
   subsets: ["latin"],
-  variable: "--font-sans"
+  variable: "--font-jakarta",
+  weight: ["400", "500", "600", "700"],
 });
 
-const fontDashboard = FontDashboard({
+const fontSerif = FontSerif({
   subsets: ["latin"],
-  variable: "--font-dashboard",
-  weight: ["400", "500", "600", "700", "800"]
+  variable: "--font-newsreader",
+  style: ["normal", "italic"],
 });
 
 const fontMono = FontMono({
   subsets: ["latin"],
-  variable: "--font-mono"
+  variable: "--font-plex-mono",
+  weight: ["400", "500", "600"],
 });
 
 export const metadata: Metadata = {
@@ -30,7 +36,7 @@ export const metadata: Metadata = {
     template: `%s | ${DATA.name}`
   },
   description:
-    "Portfolio resmi Rizqi Noor Fauzan (janfdev) — Fullstack Developer yang membangun aplikasi web scalable end-to-end, RESTful APIs, dan modern interactive user experiences.",
+    "Portfolio resmi Rizqi Noor Fauzan (janfdev) - Fullstack Developer yang membangun aplikasi web scalable end-to-end, RESTful APIs, dan modern interactive user experiences.",
   keywords: [
     "Rizqi Noor Fauzan",
     "janfdev",
@@ -104,13 +110,13 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning className="!scroll-smooth">
-      <head>
-        <link rel="icon" href="/profiless.png" />
-        <link rel="shortcut icon" href="/profiless.png" />
-        <link rel="apple-touch-icon" href="/profiless.png" />
-      </head>
       <body
-        className={cn("antialiased min-h-screen bg-background", fontSans.variable, fontDashboard.variable, fontMono.variable)}
+        className={cn(
+          "antialiased min-h-screen bg-background font-sans",
+          fontSans.variable,
+          fontSerif.variable,
+          fontMono.variable
+        )}
       >
         <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
           <TooltipProvider delayDuration={0}>

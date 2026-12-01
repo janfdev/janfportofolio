@@ -1,81 +1,131 @@
 "use client";
 
-import { Dock, DockIcon } from "./ui/dock";
 import { useState, useEffect } from "react";
-import { Button } from "./ui/button";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { Dock, DockIcon } from "./ui/dock";
 import { Separator } from "./ui/separator";
 import {
   Tooltip,
   TooltipContent,
   TooltipProvider,
-  TooltipTrigger
+  TooltipTrigger,
 } from "./ui/tooltip";
 import { DATA } from "../lib/data/resume";
-import Link from "next/link";
+import {
+  SvglGitHub,
+  SvglLinkedIn,
+} from "./design-engineer/SvglIcons";
+import { cn } from "../lib/utils";
+
+const dockItemClass =
+  "relative flex size-full items-center justify-center rounded-xl text-[var(--color-fg-secondary)] hover:bg-[var(--color-bg-hover)] hover:text-[var(--color-fg)] transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
 
 export default function Navbar() {
   const [mounted, setMounted] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     setMounted(true);
   }, []);
 
   if (!mounted) return null;
+
   return (
-    <div className="fixed inset-x-0 bottom-5 z-50 flex justify-center pointer-events-none md:hidden">
-      <TooltipProvider>
+    <nav
+      aria-label="Primary dock"
+      className="fixed inset-x-0 bottom-5 z-40 flex justify-center pointer-events-none"
+    >
+      <TooltipProvider delayDuration={150}>
         <Dock
           direction="middle"
-          className="pointer-events-auto w-fit max-w-[calc(100vw-24px)] overflow-visible rounded-full bg-background px-3 sm:px-5 flex items-center [box-shadow:0_0_0_1px_rgba(0,0,0,.03),0_2px_4px_rgba(0,0,0,.05),0_12px_24px_rgba(0,0,0,.05)] transform-gpu dark:[border:1px_solid_rgba(255,255,255,.1)] dark:[box-shadow:0_-20px_80px_-20px_#ffffff1f_inset]"
+          iconSize={48}
+          iconMagnification={60}
+          iconDistance={120}
+          className="pointer-events-auto mt-0 h-[58px] w-fit max-w-[calc(100vw-24px)] overflow-visible rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]/90 px-2 flex items-center gap-0.5 backdrop-blur-md shadow-[var(--shadow-float)]"
         >
-          {DATA.navbar.map((item) => (
-            <DockIcon key={item.href}>
-              <Tooltip>
-                <TooltipTrigger asChild>
-                  <Link href={item.href} aria-label={item.label}>
-                    <Button
-                      variant={"ghost"}
-                      size={"icon"}
-                      className="size-12 rounded-full cursor-pointer"
-                      type="button"
-                      aria-label={item.label}
-                    >
-                      <item.icon className="size-4" />
-                    </Button>
-                  </Link>
-                </TooltipTrigger>
-                <TooltipContent>
-                  <p>{item.label}</p>
-                </TooltipContent>
-              </Tooltip>
-            </DockIcon>
-          ))}
-          <Separator orientation="vertical" className="h-full" />
-          {Object.entries(DATA.contact.social)
-            .filter(([, social]) => social.navbar)
-            .map(([name, social]) => (
-              <DockIcon key={name}>
+          {DATA.navbar.map((item) => {
+            const isActive =
+              item.href === "/"
+                ? pathname === "/"
+                : pathname === item.href ||
+                  (item.href === "/work" && pathname.startsWith("/projects"));
+
+            return (
+              <DockIcon key={item.href}>
                 <Tooltip>
                   <TooltipTrigger asChild>
-                    <Link href={social.url}>
-                      <Button
-                        variant={"ghost"}
-                        size={"icon"}
-                        className="size-12 rounded-full"
-                        aria-label={social.name}
-                      >
-                        <social.icon className="size-4" />
-                      </Button>
+                    <Link
+                      href={item.href}
+                      aria-label={item.label}
+                      aria-current={isActive ? "page" : undefined}
+                      className={cn(
+                        dockItemClass,
+                        isActive &&
+                          "bg-[var(--color-bg)] text-[var(--color-fg)] shadow-[0_0_0_1px_var(--color-border)]"
+                      )}
+                    >
+                      <item.icon className="size-4" aria-hidden="true" />
+                      {isActive && (
+                        <span
+                          aria-hidden="true"
+                          className="absolute bottom-1 size-1 rounded-full bg-[var(--color-accent)]"
+                        />
+                      )}
                     </Link>
                   </TooltipTrigger>
                   <TooltipContent>
-                    <p>{name}</p>
+                    <p>{item.label}</p>
                   </TooltipContent>
                 </Tooltip>
               </DockIcon>
-            ))}
+            );
+          })}
+
+          <Separator
+            orientation="vertical"
+            className="mx-1 h-6 bg-[var(--color-border)]"
+          />
+
+          <DockIcon>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a
+                  href={DATA.contact.social.GitHub.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="GitHub (@janfdev)"
+                  className={dockItemClass}
+                >
+                  <SvglGitHub className="size-4" />
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>GitHub</p>
+              </TooltipContent>
+            </Tooltip>
+          </DockIcon>
+
+          <DockIcon>
+            <Tooltip>
+              <TooltipTrigger asChild>
+                <a
+                  href={DATA.contact.social.LinkedIn.url}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="LinkedIn (Rizqi Noor Fauzan)"
+                  className={dockItemClass}
+                >
+                  <SvglLinkedIn className="size-4 rounded-[3px]" />
+                </a>
+              </TooltipTrigger>
+              <TooltipContent>
+                <p>LinkedIn</p>
+              </TooltipContent>
+            </Tooltip>
+          </DockIcon>
         </Dock>
       </TooltipProvider>
-    </div>
+    </nav>
   );
 }

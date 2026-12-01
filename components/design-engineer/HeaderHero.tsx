@@ -7,6 +7,8 @@ import Link from "next/link";
 import { Check, Copy } from "lucide-react";
 import { DATA } from "@/lib/data/resume";
 import { ContactDock } from "./ContactDock";
+import { ModeToggle } from "@/components/mode-toggle";
+import { Badge } from "@/components/badge";
 
 export function HeaderHero() {
   const [copied, setCopied] = useState(false);
@@ -22,7 +24,7 @@ export function HeaderHero() {
       {/* Top bar with identity, status, and theme toggle */}
       <div className="flex items-center justify-between gap-4 mb-6">
         <div className="flex items-center gap-3.5">
-          {/* Avatar with online status */}
+          {/* Portrait avatar */}
           <div className="relative size-12 shrink-0 rounded-[14px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-xs">
             <Image
               src={DATA.avatarUrl}
@@ -31,21 +33,16 @@ export function HeaderHero() {
               className="object-cover"
               priority
             />
-            <span
-              className="absolute -top-0.5 -right-0.5 size-3 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]"
-              title="Available for new opportunities"
-            />
           </div>
 
           <div>
-            <div className="flex items-center gap-2">
-              <h1 className="text-[17px] font-medium tracking-tight text-[var(--color-fg)]">
+            <div className="flex items-center gap-2.5 flex-wrap">
+              <h1 className="font-serif text-[22px] sm:text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[var(--color-fg)]">
                 {DATA.name}
               </h1>
-              <span className="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono bg-[#28c840]/10 text-[#1a7f2b]">
-                <span className="size-1.5 rounded-full bg-[#28c840] animate-pulse" />
+              <Badge tone="success" outline dot size="sm" className="hidden sm:inline-flex">
                 Available
-              </span>
+              </Badge>
             </div>
             <p className="text-[14px] text-[var(--color-fg-secondary)]">
               {DATA.description} · {DATA.location}
@@ -53,8 +50,9 @@ export function HeaderHero() {
           </div>
         </div>
 
-        {/* Right action group: Mobile Contact Trigger */}
-        <div className="flex items-center gap-2 sm:hidden">
+        {/* Right action group: Mobile Theme Toggle & Contact Trigger */}
+        <div className="flex items-center gap-1.5 sm:hidden">
+          <ModeToggle />
           <ContactDock placement="header" align="end" />
         </div>
       </div>
@@ -139,7 +137,7 @@ export function HeaderHero() {
             <span>email</span>
             <span className="inline-block transition-transform duration-150">
               {copied ? (
-                <Check className="size-3.5 text-[#1a7f2b]" />
+                <Check className="size-3.5 text-[var(--color-success-text)]" />
               ) : (
                 <Copy className="size-3.5 text-[var(--color-fg-secondary)] group-hover:text-[var(--color-fg)]" />
               )}

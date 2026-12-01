@@ -67,6 +67,7 @@ Currently, I’m exploring **deployment** and **containerization** to strengthen
 
   work: [
     {
+      slug: "library-umc",
       company: "Library UMC",
       href: "https://umc.ac.id/",
       badges: [],
@@ -75,6 +76,14 @@ Currently, I’m exploring **deployment** and **containerization** to strengthen
       logoUrl: "/logo_umc.png",
       start: "Jan 2025",
       end: "Present",
+      summary: "Built a fullstack library operations platform with RESTful APIs and responsive UI workflows.",
+      highlights: [
+        "Developed end-to-end web modules for daily catalog management and transaction workflows.",
+        "Built and integrated RESTful APIs with validation and feature testing for real-world reliability.",
+        "Maintained a modular codebase structured for future campus feature expansion."
+      ],
+      techStack: ["Next.js", "TypeScript", "REST API", "PostgreSQL", "Tailwind CSS"],
+      activityImages: [] as { src: string; caption: string }[],
       description: `
 Developed a full-stack web-based library system to support daily operational processes such as data management and transaction workflows. Built and integrated RESTful APIs to ensure efficient and consistent data handling across the system.
 
@@ -84,14 +93,23 @@ Focused on building a modular and maintainable codebase to support scalability a
 `
     },
     {
+      slug: "uin-siber-cirebon",
       company: "UIN Siber Syekh Nurjati Cirebon",
       href: "https://uinssc.ac.id/",
       badges: [],
       location: "Remote",
       title: "Frontend Developer",
       logoUrl: "/logo_uin.jpg",
-      start: "Desc 2025",
-      end: "Marc 2026",
+      start: "Dec 2025",
+      end: "Mar 2026",
+      summary: "Engineered reusable UI components, REST API integration, and edge-case validation.",
+      highlights: [
+        "Built responsive, reusable UI components aligned with UX consistency guidelines.",
+        "Integrated dynamic REST API payloads and interactive client states.",
+        "Conducted UI validation across missing states, edge cases, and usability flows."
+      ],
+      techStack: ["React", "TypeScript", "REST API", "Tailwind CSS"],
+      activityImages: [] as { src: string; caption: string }[],
       description: `
 Developed and maintained a web application as a Frontend Developer, focusing on building responsive, reusable, and user-friendly interfaces using modern frontend technologies. Designed UI components based on UX principles and ensured consistency across the application.
 Implemented REST API integration to handle dynamic data rendering and user interactions. Conducted UI testing and validation to identify missing states, edge cases, and usability issues, while improving overall user experience. Actively refined UI components for better performance, maintainability, and scalability.
@@ -99,14 +117,23 @@ Implemented REST API integration to handle dynamic data rendering and user inter
 `
     },
     {
+      slug: "digital-hero",
       company: "Digital Hero",
       href: "https://digitalhero.id",
       badges: [],
       location: "Remote",
       title: "Web Developer | Intern | Remote",
       logoUrl: "/Logo.png",
-      start: "Sept 2025",
-      end: "Desc 2025",
+      start: "Sep 2025",
+      end: "Dec 2025",
+      summary: "Built company profile UI with React/Tailwind and integrated AI prompting & speech-to-text APIs.",
+      highlights: [
+        "Developed the company profile web interface using React.js and Tailwind CSS.",
+        "Collaborated with the engineering team on performance optimization and product launch readiness.",
+        "Implemented AI API integrations including game prompting and speech-to-text features."
+      ],
+      techStack: ["React.js", "Tailwind CSS", "AI APIs", "Speech-to-Text"],
+      activityImages: [] as { src: string; caption: string }[],
       description:
         "Developed a company profile website using React.js and Tailwind CSS, focusing on responsive and user-friendly UI/UX aligned with brand guidelines. Collaborated with a development team to improve website performance and code efficiency, while contributing to planning, implementation, and product launch preparation. Also implemented AI-based features using APIs, including game prompting and speech-to-text, as part of ongoing company projects."
     }

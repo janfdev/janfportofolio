@@ -5,7 +5,7 @@
   "tsx": true,
   "tailwind": {
     "config": "",
-    "css": "src/app/globals.css",
+    "css": "app/globals.css",
     "baseColor": "neutral",
     "cssVariables": true,
     "prefix": ""
@@ -23,6 +23,7 @@
     "@magicui": "https://magicui.design/r/{name}",
     "@kokonutui": "https://kokonutui.com/r/{name}.json",
     "@bagui": "https://bagui.pro/r/{name}.json",
-    "@dashboardcn": "https://dashboardcn.com/r/{name}.json"
+    "@dashboardcn": "https://dashboardcn.com/r/{name}.json",
+    "@hairline": "https://hairlineui.com/r/{name}.json"
   }
 }

@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Github, Globe, ArrowUpRight } from "lucide-react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { DATA } from "../lib/data/resume";
+import { resolveTechFromPath } from "../lib/data/tech-icons";
 import {
   Tooltip,
   TooltipContent,
@@ -14,33 +15,6 @@ import {
 } from "./ui/tooltip";
 
 type ProjectProps = (typeof DATA.projects)[number];
-
-// Helper to format clean label from icon path
-function formatTechLabel(iconPath: string): string {
-  const filename = iconPath.split("/").pop()?.replace(/\.(svg|png|webp|jpg)$/i, "") || "";
-  const cleaned = filename.replace(/(_dark|_light|-ui|-orm|-js|\.svg)/gi, "").trim();
-  
-  const map: Record<string, string> = {
-    nextjs: "Next.js",
-    react: "React",
-    tailwindcss: "Tailwind CSS",
-    nodejs: "Node.js",
-    expressjs: "Express.js",
-    prisma: "Prisma ORM",
-    "drizzle-orm": "Drizzle ORM",
-    drizzle: "Drizzle ORM",
-    mongodb: "MongoDB",
-    supabase: "Supabase",
-    neon: "Neon Postgres",
-    "better-auth": "Better Auth",
-    gemini: "Google Gemini AI",
-    groq: "Groq LPU",
-    cloudinary: "Cloudinary",
-    shadcn: "shadcn/ui",
-  };
-
-  return map[cleaned.toLowerCase()] || cleaned.charAt(0).toUpperCase() + cleaned.slice(1);
-}
 
 export default function ProjectCard({
   title,
@@ -100,15 +74,15 @@ export default function ProjectCard({
       }}
       whileHover={{ y: -6 }}
       transition={{ duration: 0.25, ease: "easeOut" }}
-      className="group relative flex flex-col h-full overflow-hidden rounded-2xl border border-border/60 bg-card/70 backdrop-blur-sm transition-all duration-300 hover:border-emerald-500/50 hover:shadow-2xl hover:shadow-emerald-500/10"
+      className="group relative flex flex-col h-full overflow-hidden rounded-2xl border border-border/60 bg-card/70 backdrop-blur-sm transition-all duration-300 hover:border-[var(--color-border-strong)] hover:shadow-xl"
     >
-      {/* Interactive Cursor Ambient Sheen */}
+      {/* Subtle Cursor Ambient Sheen */}
       <motion.div
         className="pointer-events-none absolute -inset-px rounded-2xl opacity-0 transition-opacity duration-300 group-hover:opacity-100 z-30"
         style={{
           background: useTransform(
             [pixelX, pixelY],
-            ([x, y]) => `radial-gradient(350px circle at ${x}px ${y}px, rgba(16, 185, 129, 0.12), transparent 80%)`
+            ([x, y]) => `radial-gradient(350px circle at ${x}px ${y}px, rgba(194, 65, 12, 0.07), transparent 80%)`
           ),
         }}
       />
@@ -122,19 +96,17 @@ export default function ProjectCard({
           className="object-cover object-top transition-transform duration-500 group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-background/40 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-        {category && (
-          <div className="absolute top-3 left-3 z-10">
-            <span className="inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-semibold bg-background/80 backdrop-blur-md text-foreground border border-border/60 shadow-xs">
-              {category}
-            </span>
-          </div>
-        )}
       </Link>
 
       {/* Content Container */}
       <div className="flex flex-col flex-1 p-5 sm:p-6 justify-between">
         <div className="space-y-3.5">
-          <div className="space-y-1">
+          <div className="space-y-1.5">
+            {category && (
+              <span className="inline-flex items-center px-2 py-0.5 rounded-md text-[10px] font-mono font-medium bg-[var(--color-bg-subtle)] text-[var(--color-fg-secondary)] border border-[var(--color-border)]">
+                {category}
+              </span>
+            )}
             <div className="flex items-start justify-between gap-2">
               <Link href={detailHref} className="text-lg sm:text-xl font-bold tracking-tight text-foreground transition-colors group-hover:text-primary">
                 {title}
@@ -171,23 +143,23 @@ export default function ProjectCard({
               <TooltipProvider delayDuration={150}>
                 <div className="flex flex-wrap items-center gap-1.5">
                   {tagsIcon.map((icon, index) => {
-                    const label = formatTechLabel(icon);
+                    const tech = resolveTechFromPath(icon);
                     return (
                       <Tooltip key={index}>
                         <TooltipTrigger asChild>
                           <div className="flex size-7.5 items-center justify-center rounded-lg border border-border/60 bg-muted/40 p-1.5 shadow-2xs transition-all duration-200 hover:scale-110 hover:border-border hover:bg-muted/80 cursor-pointer">
                             <Image
-                              src={icon}
-                              alt={label}
+                              src={tech.src}
+                              alt={tech.label}
                               width={18}
                               height={18}
-                              className="size-4.5 object-contain"
+                              className={`size-4.5 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
                               unoptimized
                             />
                           </div>
                         </TooltipTrigger>
                         <TooltipContent side="top" className="text-xs font-semibold px-2.5 py-1">
-                          <p>{label}</p>
+                          <p>{tech.label}</p>
                         </TooltipContent>
                       </Tooltip>
                     );
@@ -202,7 +174,7 @@ export default function ProjectCard({
         <div className="flex items-center justify-between pt-4 mt-4 border-t border-border/40 text-xs">
           <Link
             href={detailHref}
-            className="inline-flex items-center gap-1 text-xs font-semibold text-emerald-600 dark:text-emerald-400 hover:underline decoration-emerald-500/50 underline-offset-4"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--color-accent-text)] hover:underline decoration-[var(--color-accent)]/50 underline-offset-4"
           >
             <span>Case Study</span>
             <ArrowUpRight className="size-3" />

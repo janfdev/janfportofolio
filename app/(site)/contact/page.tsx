@@ -1,7 +1,6 @@
 "use client";
 
 import React, { useState } from "react";
-import Link from "next/link";
 import { DATA } from "@/lib/data/resume";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -15,13 +14,15 @@ import {
   Check,
   Copy,
   Clock,
-  ArrowLeft,
   MessageSquare,
   CheckCircle2,
   ExternalLink,
 } from "lucide-react";
 import { Icons } from "@/components/icons";
 import { motion, AnimatePresence } from "motion/react";
+import { SiteSubpageNav } from "@/components/design-engineer/SiteSubpageNav";
+import { Footer } from "@/components/design-engineer/Footer";
+import { Badge } from "@/components/badge";
 
 export default function ContactPage() {
   const [formData, setFormData] = useState({
@@ -64,30 +65,6 @@ export default function ContactPage() {
     setIsSubmitting(true);
 
     try {
-      const KEY = "janfporto-dashboard-v1";
-      const raw = localStorage.getItem(KEY);
-      if (raw) {
-        try {
-          const parsed = JSON.parse(raw);
-          const nextId = (parsed.seq || 100) + 1;
-          const newMessage = {
-            id: nextId,
-            name: formData.name.trim(),
-            email: formData.email.trim(),
-            message: formData.subject.trim()
-              ? `[${formData.subject.trim()}] ${formData.message.trim()}`
-              : formData.message.trim(),
-            read: false,
-            createdAt: new Date().toISOString(),
-          };
-          parsed.messages = [newMessage, ...(parsed.messages || [])];
-          parsed.seq = nextId;
-          localStorage.setItem(KEY, JSON.stringify(parsed));
-        } catch {
-          // Ignore parse errors
-        }
-      }
-
       await new Promise((resolve) => setTimeout(resolve, 600));
 
       setIsSubmitted(true);
@@ -100,27 +77,19 @@ export default function ContactPage() {
   };
 
   return (
-    <main className="min-h-screen pt-28 sm:pt-36 pb-32 px-4 sm:px-6">
-      <div className="max-w-5xl mx-auto flex flex-col gap-10">
-        {/* Navigation Breadcrumb / Availability */}
+    <main className="min-h-screen pt-14 sm:pt-16 pb-10 px-5 sm:px-6 max-w-[720px] mx-auto">
+      <SiteSubpageNav />
+      <div className="flex flex-col gap-8">
+        {/* Availability Pill */}
         <motion.div
           initial={{ opacity: 0, y: -10 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4 }}
           className="flex items-center justify-between flex-wrap gap-4"
         >
-          <Link
-            href="/"
-            className="inline-flex items-center gap-2 text-xs font-semibold text-muted-foreground hover:text-foreground transition-colors group"
-          >
-            <ArrowLeft className="size-3.5 transition-transform group-hover:-translate-x-1" />
-            <span>Back to Home</span>
-          </Link>
-
-          <div className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-[11px] sm:text-xs font-semibold bg-emerald-500/10 text-emerald-600 border border-emerald-500/20">
-            <span className="size-2 shrink-0 rounded-full bg-emerald-500 animate-pulse" />
-            <span>Available for New Roles & Architecture Projects</span>
-          </div>
+          <Badge tone="success" outline dot>
+            Available for New Roles & Architecture Projects
+          </Badge>
         </motion.div>
 
         {/* Header Section */}
@@ -130,7 +99,7 @@ export default function ContactPage() {
           transition={{ duration: 0.5, delay: 0.1 }}
           className="flex flex-col gap-3 max-w-2xl"
         >
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground">
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.015em] text-foreground leading-[1.15]">
             Get in Touch
           </h1>
           <p className="text-muted-foreground text-sm sm:text-base leading-relaxed">
@@ -139,29 +108,29 @@ export default function ContactPage() {
         </motion.div>
 
         {/* Content Grid: Contact Cards & Form */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-start">
           {/* Left Column: Direct Info & Social Channels */}
           <motion.div
             initial={{ opacity: 0, x: -20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.2 }}
-            className="lg:col-span-5 flex flex-col gap-5"
+            className="md:col-span-5 flex flex-col gap-5"
           >
             {/* Direct Email Card */}
-            <Card className="border border-border/70 bg-card/60 backdrop-blur-md shadow-md hover:border-emerald-500/40 transition-all">
+            <Card className="border border-border/70 bg-card/60 backdrop-blur-md shadow-md hover:border-[var(--color-border-strong)] transition-all">
               <CardContent className="p-6 flex flex-col gap-4">
                 <div className="flex items-start justify-between gap-3">
-                  <div className="flex items-center gap-3">
-                    <div className="p-3 rounded-xl bg-emerald-500/10 text-emerald-600">
-                      <Mail className="size-5" />
+                  <div className="flex items-center gap-3 min-w-0">
+                    <div className="p-3 rounded-xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)] shrink-0">
+                      <Mail className="size-5" aria-hidden="true" />
                     </div>
-                    <div>
-                      <p className="text-xs font-bold text-muted-foreground uppercase tracking-wider">
+                    <div className="min-w-0">
+                      <p className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-wider">
                         Direct Email
                       </p>
                       <a
                         href={`mailto:${DATA.contact.email}`}
-                        className="text-sm font-bold text-foreground hover:text-emerald-600 transition-colors"
+                        className="text-sm font-bold text-foreground hover:text-[var(--color-accent-text)] transition-colors break-all"
                       >
                         {DATA.contact.email}
                       </a>
@@ -179,8 +148,8 @@ export default function ContactPage() {
                   >
                     {copied ? (
                       <>
-                        <Check className="size-3.5 text-emerald-500" />
-                        <span className="text-emerald-500 font-medium">Copied!</span>
+                        <Check className="size-3.5 text-[var(--color-success-text)]" aria-hidden="true" />
+                        <span className="text-[var(--color-success-text)] font-medium">Copied!</span>
                       </>
                     ) : (
                       <>
@@ -234,13 +203,13 @@ export default function ContactPage() {
                   href={DATA.contact.social.GitHub.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-lg border border-border/40 hover:bg-muted/70 hover:border-emerald-500/30 transition-all group"
+                  className="flex items-center justify-between p-3 rounded-lg border border-border/40 hover:bg-muted/70 hover:border-[var(--color-border-strong)] transition-all group"
                 >
                   <div className="flex items-center gap-2.5">
                     <Icons.github className="size-4 text-foreground" />
                     <span className="text-xs font-semibold text-foreground">GitHub</span>
                   </div>
-                  <span className="text-xs text-muted-foreground group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                  <span className="text-xs text-muted-foreground group-hover:text-[var(--color-accent-text)] transition-colors flex items-center gap-1">
                     <span>janfdev</span>
                     <ExternalLink className="size-3 opacity-60" />
                   </span>
@@ -250,13 +219,13 @@ export default function ContactPage() {
                   href={DATA.contact.social.LinkedIn.url}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="flex items-center justify-between p-3 rounded-lg border border-border/40 hover:bg-muted/70 hover:border-emerald-500/30 transition-all group"
+                  className="flex items-center justify-between p-3 rounded-lg border border-border/40 hover:bg-muted/70 hover:border-[var(--color-border-strong)] transition-all group"
                 >
                   <div className="flex items-center gap-2.5">
                     <Icons.linkedin className="size-4 text-foreground" />
                     <span className="text-xs font-semibold text-foreground">LinkedIn</span>
                   </div>
-                  <span className="text-xs text-muted-foreground group-hover:text-emerald-600 transition-colors flex items-center gap-1">
+                  <span className="text-xs text-muted-foreground group-hover:text-[var(--color-accent-text)] transition-colors flex items-center gap-1">
                     <span>rizqinoorfauzan</span>
                     <ExternalLink className="size-3 opacity-60" />
                   </span>
@@ -270,7 +239,7 @@ export default function ContactPage() {
             initial={{ opacity: 0, x: 20 }}
             animate={{ opacity: 1, x: 0 }}
             transition={{ duration: 0.5, delay: 0.25 }}
-            className="lg:col-span-7"
+            className="md:col-span-7"
           >
             <Card className="border border-border/70 bg-card/80 backdrop-blur-md shadow-xl shadow-black/5">
               <CardContent className="p-6 sm:p-8">
@@ -283,8 +252,8 @@ export default function ContactPage() {
                       exit={{ opacity: 0, scale: 0.95 }}
                       className="flex flex-col items-center justify-center text-center py-12 gap-4"
                     >
-                      <div className="size-16 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-500 flex items-center justify-center">
-                        <CheckCircle2 className="size-8" />
+                      <div className="size-16 rounded-full bg-[var(--color-success-subtle)] border border-[var(--color-success)]/25 text-[var(--color-success-text)] flex items-center justify-center">
+                        <CheckCircle2 className="size-8" aria-hidden="true" />
                       </div>
                       <div className="flex flex-col gap-1.5 max-w-md">
                         <h3 className="text-2xl font-bold text-foreground">Message Delivered!</h3>
@@ -312,7 +281,7 @@ export default function ContactPage() {
                       className="flex flex-col gap-5"
                     >
                       <div className="flex items-center gap-2 border-b border-border/40 pb-3">
-                        <MessageSquare className="size-4.5 text-emerald-500" />
+                        <MessageSquare className="size-4.5 text-[var(--color-accent-text)]" aria-hidden="true" />
                         <h2 className="text-base font-bold text-foreground">Send an Inquiry</h2>
                       </div>
 
@@ -407,6 +376,7 @@ export default function ContactPage() {
           </motion.div>
         </div>
       </div>
+      <Footer />
     </main>
   );
 }

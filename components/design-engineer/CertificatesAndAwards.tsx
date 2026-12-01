@@ -1,118 +1,143 @@
 "use client";
 
 import * as React from "react";
-import { useState } from "react";
-import { ExternalLink, Award, ShieldCheck } from "lucide-react";
-import { CERTIFICATES_DATA } from "@/lib/data/certificates";
-import { cn } from "@/lib/utils";
+import Image from "next/image";
+import { Award, ShieldCheck } from "lucide-react";
+import { CERTIFICATES_DATA, type CertificateItem } from "@/lib/data/certificates";
+import { ChangelogTimeline, type ChangelogEntry } from "@/components/changelog-timeline";
 
-export function CertificatesAndAwards() {
-  const [filter, setFilter] = useState<"All" | "Award" | "Certificate">("All");
+function buildCredentialEntry(item: CertificateItem): ChangelogEntry {
+  const isAward = item.category === "Award";
 
-  const filteredItems =
-    filter === "All"
-      ? CERTIFICATES_DATA
-      : CERTIFICATES_DATA.filter((item) => item.category === filter);
+  return {
+    id: item.slug,
+    date: item.year,
+    dateLabel: item.year,
+    dateMeta: item.credentialId,
+    title: item.title,
+    href: `/awards/${item.slug}`,
+    actionLabel: "Detail",
+    badges: (
+      <span className="inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-fg)]/85">
+        {isAward ? (
+          <Award
+            className="size-3.5 shrink-0 text-[var(--color-accent-text)]"
+            aria-hidden="true"
+          />
+        ) : (
+          <ShieldCheck
+            className="size-3.5 shrink-0 text-[var(--color-fg-secondary)]"
+            aria-hidden="true"
+          />
+        )}
+        <span>{item.issuer}</span>
+      </span>
+    ),
+    hoverContent: (
+      <div className="flex flex-col gap-2.5">
+        {item.certificateImage && (
+          <div className="relative aspect-[16/10] w-full overflow-hidden rounded-[8px] border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+            <Image
+              src={item.certificateImage}
+              alt={`${item.title} credential`}
+              fill
+              sizes="290px"
+              className="object-cover"
+            />
+          </div>
+        )}
 
-  return (
-    <section aria-labelledby="certs-title" className="py-10 border-t border-[var(--color-border)]">
-      {/* Header with Title and Filter Tabs */}
-      <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 mb-6">
         <div>
-          <h2
-            id="certs-title"
-            className="text-[17px] font-medium tracking-tight text-[var(--color-fg)]"
-          >
-            Certificates & Awards
-          </h2>
-          <p className="text-[14px] text-[var(--color-fg-secondary)] mt-0.5">
-            Verified credentials, competition recognitions, and engineering achievements
+          <p className="text-[13px] font-medium text-[var(--color-fg)] leading-snug">
+            {item.title}
+          </p>
+          <p className="mt-0.5 flex items-center justify-between gap-2 text-[11.5px] font-mono text-[var(--color-fg-secondary)]">
+            <span className="truncate">{item.issuer}</span>
+            <span className="shrink-0">{item.year}</span>
           </p>
         </div>
 
-        {/* Filter Pills */}
-        <div className="flex items-center gap-1 bg-[var(--color-bg-subtle)] p-1 rounded-full border border-[var(--color-border)] w-fit">
-          {(["All", "Award", "Certificate"] as const).map((tab) => {
-            const isActive = filter === tab;
-            return (
-              <button
-                key={tab}
-                type="button"
-                onClick={() => setFilter(tab)}
-                className={cn(
-                  "px-3 py-1 text-[12px] font-medium rounded-full transition-all duration-200 cursor-pointer",
-                  isActive
-                    ? "bg-[var(--color-fg)] text-[var(--color-fg-inverse)] shadow-xs"
-                    : "text-[var(--color-fg-secondary)] hover:text-[var(--color-fg)]"
-                )}
-              >
-                {tab === "All" ? "All" : tab === "Award" ? "Awards" : "Certificates"}
-              </button>
-            );
-          })}
-        </div>
+        {item.highlights && item.highlights.length > 0 && (
+          <ul className="space-y-1 text-[12px] leading-relaxed text-[var(--color-fg-secondary)] list-disc pl-4">
+            {item.highlights.slice(0, 2).map((h, i) => (
+              <li key={i}>{h}</li>
+            ))}
+          </ul>
+        )}
+
+        {item.skills && item.skills.length > 0 && (
+          <p className="pt-1.5 border-t border-[var(--color-border)] text-[11px] font-mono text-[var(--color-fg-secondary)] truncate">
+            {item.skills.slice(0, 4).join(" / ")}
+          </p>
+        )}
+      </div>
+    ),
+    body: <p>{item.summary}</p>,
+  };
+}
+
+export function AwardsSection() {
+  const awards = CERTIFICATES_DATA.filter((item) => item.category === "Award").map(
+    buildCredentialEntry
+  );
+
+  return (
+    <section
+      id="awards"
+      aria-labelledby="awards-title"
+      className="scroll-mt-16 py-10 border-t border-[var(--color-border)]"
+    >
+      <div className="mb-6">
+        <h2
+          id="awards-title"
+          className="font-serif text-[19px] sm:text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-[var(--color-fg)]"
+        >
+          Awards & Recognitions
+        </h2>
+        <p className="text-[14px] text-[var(--color-fg-secondary)] mt-0.5">
+          Competition wins and academic recognitions. Click any entry for details and photos.
+        </p>
       </div>
 
-      {/* Items List */}
-      <div className="flex flex-col divide-y divide-[var(--color-border)]">
-        {filteredItems.map((item) => (
-          <article
-            key={item.id}
-            className="group py-4.5 flex flex-col sm:flex-row sm:items-start justify-between gap-3 transition-colors hover:bg-[var(--color-bg-hover)] -mx-3 px-3 rounded-[14px]"
-          >
-            <div className="flex flex-col gap-1.5 max-w-[480px]">
-              <div className="flex items-center gap-2 flex-wrap">
-                <span
-                  className={cn(
-                    "inline-flex items-center gap-1 px-2 py-0.5 rounded-full text-[11px] font-mono font-medium",
-                    item.category === "Award"
-                      ? "bg-[#ff6308]/10 text-[#ff6308] border border-[#ff6308]/20"
-                      : "bg-[#28c840]/10 text-[#1a7f2b] border border-[#28c840]/20"
-                  )}
-                >
-                  {item.category === "Award" ? (
-                    <Award className="size-3" />
-                  ) : (
-                    <ShieldCheck className="size-3" />
-                  )}
-                  <span>{item.category}</span>
-                </span>
-                <span className="text-[12px] font-mono text-[var(--color-fg-secondary)]">
-                  {item.year}
-                </span>
-                {item.credentialId && (
-                  <span className="text-[11px] font-mono text-[var(--color-fg-secondary)] bg-[var(--color-bg-subtle)] px-1.5 py-0.5 rounded border border-[var(--color-border)]">
-                    ID: {item.credentialId}
-                  </span>
-                )}
-              </div>
+      <ChangelogTimeline
+        entries={awards}
+        initialCount={10}
+        showControls={false}
+        countLabel={{ singular: "award", plural: "awards" }}
+      />
+    </section>
+  );
+}
 
-              <h3 className="text-[15px] font-medium text-[var(--color-fg)] group-hover:text-[var(--color-focus)] transition-colors">
-                {item.title}
-              </h3>
+export function CertificatesSection() {
+  const certificates = CERTIFICATES_DATA.filter(
+    (item) => item.category === "Certificate"
+  ).map(buildCredentialEntry);
 
-              <p className="text-[13px] text-[var(--color-fg-secondary)] leading-relaxed">
-                <span className="font-medium text-[var(--color-fg)]/80">{item.issuer}</span>
-                {item.description && ` · ${item.description}`}
-              </p>
-            </div>
-
-            {/* Action / Credential Link */}
-            {item.url && (
-              <a
-                href={item.url}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 text-[13px] font-medium text-[var(--color-fg-secondary)] hover:text-[var(--color-fg)] shrink-0 pt-0.5 group-hover:translate-x-0.5 transition-all"
-                aria-label={`Verify credential for ${item.title}`}
-              >
-                <span>Verify</span>
-                <ExternalLink className="size-3.5" />
-              </a>
-            )}
-          </article>
-        ))}
+  return (
+    <section
+      id="certificates"
+      aria-labelledby="certificates-title"
+      className="scroll-mt-16 py-10 border-t border-[var(--color-border)]"
+    >
+      <div className="mb-6">
+        <h2
+          id="certificates-title"
+          className="font-serif text-[19px] sm:text-[20px] font-medium leading-[1.25] tracking-[-0.01em] text-[var(--color-fg)]"
+        >
+          Certificates
+        </h2>
+        <p className="text-[14px] text-[var(--color-fg-secondary)] mt-0.5">
+          Verified technical credentials and specializations. Click any entry for certificate details.
+        </p>
       </div>
+
+      <ChangelogTimeline
+        entries={certificates}
+        initialCount={10}
+        showControls={false}
+        countLabel={{ singular: "certificate", plural: "certificates" }}
+      />
     </section>
   );
 }

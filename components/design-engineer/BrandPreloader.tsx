@@ -22,11 +22,18 @@ export function BrandPreloader({
   minDurationMs = 600,
   onExitComplete,
 }: BrandPreloaderProps) {
-  const prefersReducedMotion = useReducedMotion();
+  const rawReducedMotion = useReducedMotion();
+  const [mounted, setMounted] = useState(false);
+  const prefersReducedMotion = mounted ? Boolean(rawReducedMotion) : false;
   const [shouldRender, setShouldRender] = useState(isLoading);
   const [isLooping, setIsLooping] = useState(false);
-  const startTimeRef = useRef<number>(Date.now());
+  const startTimeRef = useRef<number>(0);
   const prevOverflowRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    setMounted(true);
+    startTimeRef.current = Date.now();
+  }, []);
 
   // Enforce minimum display time (minDurationMs) to prevent flicker on fast loads
   useEffect(() => {

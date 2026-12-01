@@ -18,6 +18,7 @@ import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { cn } from "@/lib/utils";
 import { DATA } from "@/lib/data/resume";
+import { Badge } from "@/components/badge";
 import Image from "next/image";
 
 interface ContactDockProps {
@@ -81,21 +82,33 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
         placement === "dock" ? "size-10" : "size-10"
       )}
     >
-      {/* Avatar Trigger Button */}
+      {/* Trigger Button: Avatar in floating dock, icon button in mobile header */}
       <button
         type="button"
         onClick={() => {
           setIsOpen(!isOpen);
           if (isOpen) setStep("intro");
         }}
-        aria-label="Contact Faiz"
+        aria-label={`Contact ${DATA.name.split(" ")[0]}`}
         aria-expanded={isOpen}
-        className="relative block size-10 rounded-xl cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-fg)]"
+        className={cn(
+          "relative flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-fg)]",
+          placement === "dock"
+            ? "size-10 rounded-xl"
+            : "size-9 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-[var(--color-fg)] hover:bg-[var(--color-bg-muted)] transition-colors"
+        )}
       >
-        <span
-          className="block size-10 rounded-xl bg-[url(/profiless.png)] bg-cover bg-center outline-1 -outline-offset-[0.5px] outline-[var(--color-border)]"
-        />
-        <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]" />
+        {placement === "dock" ? (
+          <>
+            <span className="block size-10 rounded-xl bg-[url(/profiless.png)] bg-cover bg-center outline-1 -outline-offset-[0.5px] outline-[var(--color-border)]" />
+            <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]" />
+          </>
+        ) : (
+          <>
+            <Mail className="size-4" />
+            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]" />
+          </>
+        )}
       </button>
 
       {/* Contact Card Modal / Popover */}
@@ -135,10 +148,9 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
               </div>
 
               {/* Status Badge */}
-              <div className="flex w-fit items-center gap-1.5 rounded-full bg-[#28c840]/10 px-2.5 py-[5px] text-[13px] font-medium text-[#1a7f2b]">
-                <span className="size-[7px] rounded-full bg-[#28c840]" />
+              <Badge tone="success" outline dot className="w-fit">
                 Available for new work
-              </div>
+              </Badge>
 
               {/* Primary Action Button */}
               <Button

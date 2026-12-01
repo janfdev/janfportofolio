@@ -18,21 +18,18 @@ const ProjectSection = () => {
       : DATA.projects.filter((p) => p.category === activeCategory);
 
   return (
-    <section id="projects" className="scroll-mt-28 mt-8 sm:mt-12 mb-16 sm:mb-24 w-full max-w-7xl mx-auto">
+    <section id="projects" className="scroll-mt-28 mt-2 mb-12 w-full">
       <BlurFade delay={BLUR_FADE_DELAY * 11}>
-        <div className="flex flex-col items-center justify-center space-y-2 text-center mb-8">
-          <div className="inline-flex items-center gap-1.5 rounded-full border border-border/60 bg-muted/30 px-3 py-1 text-xs font-semibold text-muted-foreground uppercase tracking-widest">
-            Portfolio
-          </div>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-foreground">
-            Featured Projects & Case Studies
-          </h2>
+        <div className="flex flex-col items-start space-y-2 mb-8">
+          <h1 className="font-serif text-3xl sm:text-4xl font-medium tracking-[-0.015em] text-foreground leading-[1.15]">
+            Selected Works & Case Studies
+          </h1>
           <p className="max-w-xl text-sm sm:text-base text-muted-foreground">
             Production web platforms, distributed APIs, and fullstack applications built with modern engineering standards.
           </p>
 
           {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center justify-center gap-2 pt-4">
+          <div className="flex flex-wrap items-center gap-2 pt-3">
             {CATEGORIES.map((cat) => {
               const isActive = activeCategory === cat;
               const count =
@@ -67,8 +64,8 @@ const ProjectSection = () => {
         </div>
       </BlurFade>
 
-      {/* 3-Column Responsive Grid with Fluid Layout Motion */}
-      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      {/* 2-Column Responsive Grid aligned with max-w-[720px] editorial subpages */}
+      <motion.div layout className="grid grid-cols-1 md:grid-cols-2 gap-6">
         <AnimatePresence mode="popLayout">
           {filteredProjects.map((project) => (
             <motion.div

@@ -6,6 +6,7 @@ import {
   MotionProps,
   MotionValue,
   useMotionValue,
+  useReducedMotion,
   useSpring,
   useTransform
 } from "motion/react";
@@ -104,7 +105,9 @@ const DockIcon = ({
   ...props
 }: DockIconProps) => {
   const ref = useRef<HTMLDivElement>(null);
-  const padding = Math.max(6, size * 0.2);
+  const prefersReducedMotion = useReducedMotion();
+  const effectiveMagnification = prefersReducedMotion ? size : magnification;
+  const padding = 2;
   const defaultMouseX = useMotionValue(Infinity);
 
   const distanceCalc = useTransform(mouseX ?? defaultMouseX, (val: number) => {
@@ -115,7 +118,7 @@ const DockIcon = ({
   const sizeTransform = useTransform(
     distanceCalc,
     [-distance, 0, distance],
-    [size, magnification, size]
+    [size, effectiveMagnification, size]
   );
 
   const scaleSize = useSpring(sizeTransform, {

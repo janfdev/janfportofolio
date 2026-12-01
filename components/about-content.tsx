@@ -15,7 +15,7 @@ import {
   Github,
   Linkedin,
 } from "lucide-react";
-import SkillSection from "@/components/section/skills-section";
+import { ToolsIUse } from "@/components/design-engineer/ToolsIUse";
 import { ExperienceTimeline } from "@/components/experience-timeline";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 
@@ -77,9 +77,9 @@ export function AboutContent() {
   return (
     <div className="space-y-16 sm:space-y-24 lg:space-y-28">
       {/* 1. Hero Split: Portrait + Bio */}
-      <section className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
         {/* Left Column: Portrait with 3D Tilt */}
-        <div className="lg:col-span-5 flex flex-col items-center">
+        <div className="md:col-span-5 flex flex-col items-center">
           <motion.div
             ref={cardRef}
             onMouseMove={handleMouseMove}
@@ -107,7 +107,7 @@ export function AboutContent() {
               <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
                 <p className="text-base font-bold tracking-tight">{DATA.name}</p>
                 <div className="flex items-center gap-1.5 text-xs text-zinc-300">
-                  <MapPin className="size-3 text-emerald-400" />
+                  <MapPin className="size-3 text-[var(--color-accent)]" />
                   <span>{DATA.location}</span>
                 </div>
               </div>
@@ -116,7 +116,7 @@ export function AboutContent() {
             {/* Status Indicator */}
             <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-muted/60 border border-border/40 flex items-center justify-between text-xs">
               <span className="flex items-center gap-2 text-muted-foreground font-medium">
-                <span className="size-2 rounded-full bg-emerald-500 animate-pulse" />
+                <span className="size-2 rounded-full bg-[var(--color-success)]" aria-hidden="true" />
                 <span>Status</span>
               </span>
               <span className="text-foreground font-semibold">Available for Hire & Projects</span>
@@ -125,12 +125,12 @@ export function AboutContent() {
         </div>
 
         {/* Right Column: Narrative Biography */}
-        <div className="lg:col-span-7 space-y-6">
-          <div className="inline-flex items-center gap-2 rounded-full border border-emerald-500/30 bg-emerald-500/10 px-3.5 py-1 text-xs font-semibold text-emerald-600 uppercase tracking-widest">
-            <span>About Me</span>
-          </div>
+        <div className="md:col-span-7 space-y-5">
+          <p className="font-mono text-[12px] font-medium text-[var(--color-accent-text)] uppercase tracking-[0.08em]">
+            About Me
+          </p>
 
-          <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-foreground leading-[1.15]">
+          <h1 className="font-serif text-2xl sm:text-4xl font-medium tracking-[-0.015em] text-foreground leading-[1.15]">
             Engineering resilient systems and modern web experiences.
           </h1>
 
@@ -201,10 +201,10 @@ export function AboutContent() {
                 viewport={{ once: true, margin: "-40px" }}
                 transition={{ duration: 0.45, delay: idx * 0.1 }}
                 whileHover={{ y: -4 }}
-                className="p-5 sm:p-7 rounded-2xl border border-border/70 bg-card/50 backdrop-blur-xs space-y-3.5 hover:border-emerald-500/50 hover:shadow-lg hover:shadow-emerald-500/5 transition-all"
+                className="p-5 sm:p-7 rounded-2xl border border-border/70 bg-card/50 backdrop-blur-xs space-y-3.5 hover:border-[var(--color-border-strong)] hover:shadow-lg transition-all"
               >
-                <div className="size-11 rounded-xl bg-emerald-500/10 text-emerald-600 flex items-center justify-center">
-                  <IconComponent className="size-5" />
+                <div className="size-11 rounded-xl bg-[var(--color-accent-subtle)] text-[var(--color-accent-text)] flex items-center justify-center">
+                  <IconComponent className="size-5" aria-hidden="true" />
                 </div>
                 <h3 className="text-lg font-bold text-foreground">
                   {principle.title}
@@ -222,7 +222,7 @@ export function AboutContent() {
       <ExperienceTimeline />
 
       {/* 4. AI & Tech Ecosystem */}
-      <SkillSection />
+      <ToolsIUse />
 
       {/* 4. Footer CTA Banner */}
       <motion.div
@@ -241,7 +241,7 @@ export function AboutContent() {
         <div className="pt-2">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-md active:scale-95"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-full bg-[var(--color-fg)] text-[var(--color-fg-inverse)] hover:opacity-90 font-semibold text-xs sm:text-sm tracking-wide transition-all shadow-md active:scale-95"
           >
             <span>Get in Touch</span>
             <ArrowRight className="size-4" />
