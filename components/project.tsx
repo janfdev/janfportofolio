@@ -82,7 +82,7 @@ export default function ProjectCard({
         style={{
           background: useTransform(
             [pixelX, pixelY],
-            ([x, y]) => `radial-gradient(350px circle at ${x}px ${y}px, rgba(194, 65, 12, 0.07), transparent 80%)`
+            ([x, y]) => `radial-gradient(350px circle at ${x}px ${y}px, rgba(120, 120, 128, 0.08), transparent 80%)`
           ),
         }}
       />

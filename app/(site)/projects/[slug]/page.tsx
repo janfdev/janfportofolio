@@ -5,10 +5,11 @@ import { ArrowLeft, ArrowUpRight, Github, Layers, CheckCircle2, ArrowRight } fro
 import { DATA } from "@/lib/data/resume";
 import { getProjectTechStack } from "@/lib/data/tech-icons";
 import { Metadata } from "next";
-import { ProjectDetailMotion, MotionCard } from "@/components/project-detail-motion";
+import { ProjectDetailMotion } from "@/components/project-detail-motion";
 import { SiteSubpageNav } from "@/components/design-engineer/SiteSubpageNav";
 import { Footer } from "@/components/design-engineer/Footer";
 import { Badge } from "@/components/badge";
+import { ExpandingGallery } from "@/components/expanding-gallery";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -54,6 +55,16 @@ export default async function ProjectDetailPage({ params }: PageProps) {
   const project = DATA.projects[projectIndex];
   const prevProject = projectIndex > 0 ? DATA.projects[projectIndex - 1] : null;
   const nextProject = projectIndex < DATA.projects.length - 1 ? DATA.projects[projectIndex + 1] : null;
+  const techStack = getProjectTechStack(project.tags, project.tagsIcon);
+
+  const IMAGE_DIMENSIONS: Record<string, { width: number; height: number }> = {
+    smartseum: { width: 1884, height: 941 },
+    quavity: { width: 1919, height: 985 },
+    "api-public": { width: 1915, height: 981 },
+    reciverse: { width: 1909, height: 891 },
+    "nota-wota": { width: 1876, height: 980 },
+  };
+  const imageDimensions = IMAGE_DIMENSIONS[project.slug] ?? { width: 1920, height: 1080 };
 
   return (
     <main className="min-h-screen pt-14 sm:pt-16 pb-10 px-5 sm:px-6 max-w-[720px] mx-auto">
@@ -119,136 +130,137 @@ export default async function ProjectDetailPage({ params }: PageProps) {
           </div>
         </header>
 
-        {/* Hero Image Showcase */}
-        <div className="relative aspect-video w-full overflow-hidden rounded-2xl border border-border/60 bg-muted/30 shadow-md mb-12">
-          <Image
-            src={project.imageUrl}
-            alt={`${project.title} screenshot`}
-            fill
-            priority
-            sizes="(max-width: 1024px) 100vw, 1024px"
-            className="object-cover object-top"
+        {/* Hero Image Showcase with Hairline ExpandingGallery */}
+        <section className="mb-12">
+          <ExpandingGallery
+            label={`${project.title} showcase`}
+            images={[
+              {
+                id: project.slug,
+                src: project.imageUrl,
+                alt: `${project.title} screenshot`,
+                title: project.title,
+                description: project.overview,
+                width: imageDimensions.width,
+                height: imageDimensions.height,
+                meta: `${project.year} / ${project.category}`,
+              },
+            ]}
           />
-        </div>
-
-        {/* Key Metrics / Engineering Highlights */}
-        {project.metrics && project.metrics.length > 0 && (
-          <section className="mb-12">
-            <h2 className="text-xs font-bold text-muted-foreground uppercase tracking-widest mb-4">
-              Key Metrics & Engineering Highlights
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
-              {project.metrics.map((metric, idx) => (
-                <MotionCard
-                  key={idx}
-                  delay={idx * 0.1}
-                  className="p-4 sm:p-5 rounded-xl border border-border/60 bg-card/40 backdrop-blur-sm"
-                >
-                  <p className="text-xs text-muted-foreground font-medium mb-1">
-                    {metric.label}
-                  </p>
-                  <p className="text-xl sm:text-2xl font-bold tracking-tight text-foreground">
-                    {metric.value}
-                  </p>
-                </MotionCard>
-              ))}
-            </div>
-          </section>
-        )}
-
-        {/* Grid: Problem Statement & Solution */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
-          {/* Problem Card */}
-          <MotionCard
-            delay={0.1}
-            className="p-6 rounded-2xl border border-border/60 bg-card/40 space-y-3"
-          >
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-accent-text)]">
-              <span className="size-2 rounded-full bg-[var(--color-accent)]" aria-hidden="true" />
-              Problem Statement
-            </div>
-            <h3 className="text-lg font-bold text-foreground">
-              Challenge & Context
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {project.problem}
-            </p>
-          </MotionCard>
-
-          {/* Solution Card */}
-          <MotionCard
-            delay={0.2}
-            className="p-6 rounded-2xl border border-border/60 bg-card/40 space-y-3"
-          >
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-fg)]">
-              <span className="size-2 rounded-full bg-[var(--color-fg)]" aria-hidden="true" />
-              Engineering Solution
-            </div>
-            <h3 className="text-lg font-bold text-foreground">
-              Technical Strategy
-            </h3>
-            <p className="text-sm text-muted-foreground leading-relaxed">
-              {project.solution}
-            </p>
-          </MotionCard>
         </section>
 
-        {/* Architecture Highlights & System Flow */}
-        <MotionCard
-          delay={0.25}
-          className="p-6 sm:p-8 rounded-2xl border border-border/60 bg-card/40 space-y-6 mb-12"
-        >
-          <div className="space-y-1">
-            <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-accent-text)]">
-              <Layers className="size-3.5" aria-hidden="true" />
-              System Architecture
-            </div>
-            <h3 className="text-xl sm:text-2xl font-bold text-foreground">
-              Technical Implementation Highlights
-            </h3>
-            <p className="text-sm text-muted-foreground">
-              {project.overview}
-            </p>
-          </div>
-
-          {/* Architecture Checklist */}
-          <div className="space-y-3 pt-2">
-            {project.architectureHighlights.map((highlight, idx) => (
-              <div key={idx} className="flex items-start gap-3">
-                <CheckCircle2 className="size-4 text-[var(--color-accent-text)] shrink-0 mt-0.5" aria-hidden="true" />
-                <span className="text-sm text-foreground/90 leading-snug">
-                  {highlight}
-                </span>
+        {/* Full Case Study Sections */}
+        <section className="mb-14 space-y-10">
+          {project.metrics && project.metrics.length > 0 && (
+            <div>
+              <h2 className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-widest mb-3">
+                Key Metrics & Highlights
+              </h2>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                {project.metrics.map((metric, idx) => (
+                  <div
+                    key={idx}
+                    className="p-4 sm:p-5 rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
+                  >
+                    <p className="text-xs text-muted-foreground font-medium mb-1">
+                      {metric.label}
+                    </p>
+                    <p className="text-xl sm:text-2xl font-semibold tracking-tight text-foreground">
+                      {metric.value}
+                    </p>
+                  </div>
+                ))}
               </div>
-            ))}
-          </div>
-        </MotionCard>
+            </div>
+          )}
 
-        {/* Tech Stack Chips with svgl.app Icons */}
-        <section className="space-y-4 mb-16">
-          <h3 className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-widest">
-            Technologies Used
-          </h3>
-          <div className="flex flex-wrap gap-2.5">
-            {getProjectTechStack(project.tags, project.tagsIcon).map((tech) => (
-              <span
-                key={tech.key}
-                className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-xs font-mono font-medium text-foreground hover:border-[var(--color-border-strong)] transition-colors"
-              >
-                {tech.src && (
-                  <Image
-                    src={tech.src}
-                    alt=""
-                    width={16}
-                    height={16}
-                    unoptimized
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
+            <div className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-fg-secondary)]">
+                <span className="size-1.5 rounded-full bg-[var(--color-fg)]" aria-hidden="true" />
+                Problem Statement
+              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                Challenge & Context
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {project.problem}
+              </p>
+            </div>
+
+            <div className="p-6 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] space-y-2.5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-fg)]">
+                <span className="size-1.5 rounded-full bg-[var(--color-fg)]" aria-hidden="true" />
+                Engineering Solution
+              </div>
+              <h3 className="text-base font-semibold text-foreground">
+                Technical Strategy
+              </h3>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {project.solution}
+              </p>
+            </div>
+          </div>
+
+          <div className="p-6 sm:p-8 rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] space-y-5">
+            <div className="space-y-1.5">
+              <div className="inline-flex items-center gap-2 text-xs font-mono font-medium uppercase tracking-wider text-[var(--color-fg-secondary)]">
+                <Layers className="size-3.5" aria-hidden="true" />
+                System Architecture
+              </div>
+              <h2 className="text-xl font-semibold text-foreground">
+                Technical Implementation Highlights
+              </h2>
+              <p className="text-sm text-muted-foreground leading-relaxed">
+                {project.overview}
+              </p>
+            </div>
+
+            <ul className="space-y-3 pt-2 border-t border-[var(--color-border)]">
+              {project.architectureHighlights.map((highlight, idx) => (
+                <li key={idx} className="flex items-start gap-3">
+                  <CheckCircle2
+                    className="size-4 text-[var(--color-fg)] shrink-0 mt-0.5"
                     aria-hidden="true"
-                    className={`size-4 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
                   />
-                )}
-                <span>{tech.label}</span>
-              </span>
-            ))}
+                  <span className="text-sm text-foreground/90 leading-snug">
+                    {highlight}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </div>
+
+          <div className="space-y-4">
+            <div>
+              <h2 className="text-xs font-mono font-medium text-muted-foreground uppercase tracking-widest mb-1.5">
+                Technologies Used
+              </h2>
+              <p className="text-sm text-muted-foreground">
+                Core frameworks, runtimes, databases, and services powering {project.title}.
+              </p>
+            </div>
+            <div className="flex flex-wrap gap-2.5">
+              {techStack.map((tech) => (
+                <span
+                  key={tech.key}
+                  className="inline-flex items-center gap-2 px-3 py-1.5 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-xs font-mono font-medium text-foreground hover:border-[var(--color-border-strong)] transition-colors"
+                >
+                  {tech.src && (
+                    <Image
+                      src={tech.src}
+                      alt=""
+                      width={16}
+                      height={16}
+                      unoptimized
+                      aria-hidden="true"
+                      className={`size-4 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
+                    />
+                  )}
+                  <span>{tech.label}</span>
+                </span>
+              ))}
+            </div>
           </div>
         </section>
 

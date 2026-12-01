@@ -49,23 +49,23 @@
   --radius-lg: var(--radius);
   --radius-xl: calc(var(--radius) + 4px);
   @keyframes ui-col-in {
-    from {
-      max-width: 0;
-      opacity: 0;
+  from {
+    max-width: 0;
+    opacity: 0;
     }
-    to {
-      max-width: 1em;
-      opacity: 1;
+  to {
+    max-width: 1em;
+    opacity: 1;
     }
   }
   @keyframes ui-col-out {
-    from {
-      max-width: 1em;
-      opacity: 1;
+  from {
+    max-width: 1em;
+    opacity: 1;
     }
-    to {
-      max-width: 0;
-      opacity: 0;
+  to {
+    max-width: 0;
+    opacity: 0;
     }
   }
   @keyframes ui-ping {
@@ -194,14 +194,14 @@
   --color-border: rgba(10, 10, 10, 0.08);
   --color-border-subtle: rgba(10, 10, 10, 0.04);
   --color-border-strong: rgba(10, 10, 10, 0.25);
-  --color-accent: #c2410c;
-  --color-accent-text: #9a3412;
-  --color-accent-subtle: rgba(194, 65, 12, 0.10);
-  --color-focus: #c2410c;
-  --color-success: #28c840;
-  --color-success-text: #166534;
-  --color-success-subtle: rgba(40, 200, 64, 0.10);
-  --color-danger: #ff5f57;
+  --color-accent: #18181b;
+  --color-accent-text: #18181b;
+  --color-accent-subtle: rgba(24, 24, 27, 0.07);
+  --color-focus: #18181b;
+  --color-success: #18181b;
+  --color-success-text: #18181b;
+  --color-success-subtle: rgba(24, 24, 27, 0.06);
+  --color-danger: #18181b;
 
   --shadow-print: 0 0 0 1px rgba(0, 0, 0, 0.05), 0 2px 4px rgba(0, 0, 0, 0.06), 0 14px 28px -8px rgba(0, 0, 0, 0.22);
   --shadow-print-lift: 0 6px 12px -4px rgba(0, 0, 0, 0.08), 0 28px 44px -12px rgba(0, 0, 0, 0.18);
@@ -228,13 +228,13 @@
   --color-border: rgba(255, 255, 255, 0.1);
   --color-border-subtle: rgba(255, 255, 255, 0.05);
   --color-border-strong: rgba(255, 255, 255, 0.25);
-  --color-accent: #fb923c;
-  --color-accent-text: #fb923c;
-  --color-accent-subtle: rgba(251, 146, 60, 0.14);
-  --color-focus: #fb923c;
-  --color-success: #28c840;
-  --color-success-text: #6ee7b7;
-  --color-success-subtle: rgba(40, 200, 64, 0.12);
+  --color-accent: #e4e4e7;
+  --color-accent-text: #e4e4e7;
+  --color-accent-subtle: rgba(228, 228, 231, 0.10);
+  --color-focus: #e4e4e7;
+  --color-success: #e4e4e7;
+  --color-success-text: #e4e4e7;
+  --color-success-subtle: rgba(228, 228, 231, 0.09);
 }
 
 /* Page grid matching single-column editorial layout */

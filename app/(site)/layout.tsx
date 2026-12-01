@@ -1,11 +1,10 @@
-import { FloatingMusicPlayer } from "@/components/floating-music-player";
 import { SmoothScroll } from "@/components/smooth-scroll";
 import { SiteBrandPreloader } from "@/components/design-engineer/BrandPreloader";
 import { ContactDock } from "@/components/design-engineer/ContactDock";
 import { ModeToggle } from "@/components/mode-toggle";
 import Navbar from "@/components/navbar";
 
-// Layout situs publik: single-column editorial dengan BrandPreloader, Floating Dock navigasi, Contact/Theme dock, smooth scroll, dan audio player
+// Layout situs publik: single-column editorial dengan BrandPreloader, Floating Dock navigasi, Contact/Theme dock, dan smooth scroll
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
     <SmoothScroll>
@@ -26,7 +25,6 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
 
         {/* Centered Navigation Dock (Desktop & Mobile) */}
         <Navbar />
-        <FloatingMusicPlayer />
       </div>
     </SmoothScroll>
   );

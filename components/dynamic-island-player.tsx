@@ -140,8 +140,8 @@ export function DynamicIslandPlayer({
               <div className="flex items-center gap-2 shrink-0">
                 <Disc3
                   className={cn(
-                    "size-4.5 text-emerald-400 transition-transform duration-700",
-                    isPlaying ? "animate-spin text-emerald-400" : "opacity-80"
+                    "size-4.5 text-zinc-100 transition-transform duration-700",
+                    isPlaying ? "animate-spin text-white" : "opacity-80"
                   )}
                   style={isPlaying ? { animationDuration: "3s" } : undefined}
                 />
@@ -149,19 +149,19 @@ export function DynamicIslandPlayer({
                 <div className="flex items-end gap-[2px] h-3">
                   <span
                     className={cn(
-                      "w-[2px] bg-emerald-400 rounded-full transition-all duration-300",
+                      "w-[2px] bg-zinc-200 rounded-full transition-all duration-300",
                       isPlaying ? "h-3 animate-pulse" : "h-1 opacity-50"
                     )}
                   />
                   <span
                     className={cn(
-                      "w-[2px] bg-emerald-400 rounded-full transition-all duration-300 delay-75",
+                      "w-[2px] bg-zinc-200 rounded-full transition-all duration-300 delay-75",
                       isPlaying ? "h-2 animate-pulse" : "h-1.5 opacity-50"
                     )}
                   />
                   <span
                     className={cn(
-                      "w-[2px] bg-emerald-400 rounded-full transition-all duration-300 delay-150",
+                      "w-[2px] bg-zinc-200 rounded-full transition-all duration-300 delay-150",
                       isPlaying ? "h-3.5 animate-pulse" : "h-1 opacity-50"
                     )}
                   />
@@ -179,13 +179,13 @@ export function DynamicIslandPlayer({
               <button
                 type="button"
                 onClick={handleTogglePlay}
-                className="shrink-0 p-1 rounded-full bg-white/10 hover:bg-white/20 text-emerald-400 active:scale-90 transition-transform"
+                className="shrink-0 p-1 rounded-full bg-white/10 hover:bg-white/20 text-zinc-100 active:scale-90 transition-transform"
                 aria-label={isPlaying ? "Pause music" : "Play music"}
               >
                 {isPlaying ? (
-                  <Pause className="size-3 fill-emerald-400" />
+                  <Pause className="size-3 fill-zinc-100" />
                 ) : (
-                  <Play className="size-3 fill-emerald-400 ml-0.5" />
+                  <Play className="size-3 fill-zinc-100 ml-0.5" />
                 )}
               </button>
             </motion.div>
@@ -202,10 +202,10 @@ export function DynamicIslandPlayer({
               {/* Header: Track Info & Minimize Button */}
               <div className="flex items-center justify-between gap-3">
                 <div className="flex items-center gap-3 min-w-0">
-                  <div className="relative shrink-0 size-11 rounded-full bg-zinc-900 border border-emerald-500/30 flex items-center justify-center overflow-hidden shadow-inner">
+                  <div className="relative shrink-0 size-11 rounded-full bg-zinc-900 border border-white/15 flex items-center justify-center overflow-hidden shadow-inner">
                     <Disc3
                       className={cn(
-                        "size-7 text-emerald-400 transition-transform duration-700",
+                        "size-7 text-zinc-100 transition-transform duration-700",
                         isPlaying ? "animate-spin" : "opacity-70"
                       )}
                       style={
@@ -244,7 +244,7 @@ export function DynamicIslandPlayer({
                     <span
                       key={idx}
                       className={cn(
-                        "w-1.5 rounded-full bg-emerald-400/80 transition-all duration-300",
+                        "w-1.5 rounded-full bg-zinc-200/80 transition-all duration-300",
                         isPlaying ? "animate-pulse" : "h-1 opacity-40"
                       )}
                       style={{
@@ -270,7 +270,7 @@ export function DynamicIslandPlayer({
                 <button
                   type="button"
                   onClick={handleTogglePlay}
-                  className="size-11 rounded-full bg-emerald-500 hover:bg-emerald-400 text-zinc-950 flex items-center justify-center shadow-lg shadow-emerald-500/25 active:scale-95 transition-all"
+                  className="size-11 rounded-full bg-zinc-100 hover:bg-white text-zinc-950 flex items-center justify-center shadow-lg active:scale-95 transition-all"
                   aria-label={isPlaying ? "Pause music" : "Play music"}
                 >
                   {isPlaying ? (
@@ -309,13 +309,13 @@ export function DynamicIslandPlayer({
                         className={cn(
                           "flex items-center justify-between px-2.5 py-1.5 rounded-xl text-left text-xs transition-colors",
                           isSelected
-                            ? "bg-emerald-500/20 text-emerald-300 font-medium border border-emerald-500/30"
+                            ? "bg-white/15 text-white font-medium border border-white/25"
                             : "hover:bg-white/5 text-zinc-300 hover:text-white"
                         )}
                       >
                         <span className="truncate">{track.title}</span>
                         {isSelected && isPlaying && (
-                          <span className="shrink-0 text-[10px] text-emerald-400">
+                          <span className="shrink-0 text-[10px] text-zinc-300">
                             Playing
                           </span>
                         )}

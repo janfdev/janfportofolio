@@ -104,13 +104,13 @@ export function ShippingInPublic() {
   const getLevelClass = (level: number) => {
     switch (level) {
       case 1:
-        return "bg-[#10b981]/30";
+        return "bg-[#d8b4fe]/75 dark:bg-[#581c87]/80";
       case 2:
-        return "bg-[#10b981]/55";
+        return "bg-[#c084fc] dark:bg-[#7e22ce]";
       case 3:
-        return "bg-[#10b981]/80";
+        return "bg-[#9333ea] dark:bg-[#a855f7]";
       case 4:
-        return "bg-[#10b981]";
+        return "bg-[#7e22ce] dark:bg-[#c084fc]";
       default:
         return "bg-[var(--color-fg)]/8";
     }

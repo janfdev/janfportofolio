@@ -210,13 +210,13 @@ export function BrandPreloader({
                 }
               />
 
-              {/* Layer 3: #z-dot — Emerald Green Ignition Point */}
+              {/* Layer 3: #z-dot — Monochrome Graphite Point */}
               <motion.circle
                 id="z-dot"
                 cx="256"
                 cy="256"
                 r="24"
-                fill="#10B981"
+                fill="currentColor"
                 style={{ transformOrigin: "256px 256px" }}
                 initial={
                   prefersReducedMotion

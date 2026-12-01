@@ -101,12 +101,12 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
         {placement === "dock" ? (
           <>
             <span className="block size-10 rounded-xl bg-[url(/profiless.png)] bg-cover bg-center outline-1 -outline-offset-[0.5px] outline-[var(--color-border)]" />
-            <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]" />
+            <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-[var(--color-fg)] ring-2 ring-[var(--color-bg)]" />
           </>
         ) : (
           <>
             <Mail className="size-4" />
-            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[#28c840] ring-2 ring-[var(--color-bg)]" />
+            <span className="absolute -right-0.5 -top-0.5 size-2.5 rounded-full bg-[var(--color-fg)] ring-2 ring-[var(--color-bg)]" />
           </>
         )}
       </button>
@@ -232,7 +232,7 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
                     className="flex size-9 items-center justify-center rounded-full text-[var(--color-fg-secondary)] hover:bg-[var(--color-bg-muted)] hover:text-[var(--color-fg)] transition-colors cursor-pointer"
                   >
                     {theme === "dark" ? (
-                      <Sun className="size-4 text-amber-400" />
+                      <Sun className="size-4" />
                     ) : (
                       <Moon className="size-4" />
                     )}
@@ -274,8 +274,8 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
               </div>
 
               {status === "success" ? (
-                <div className="flex flex-col items-center gap-2 rounded-2xl bg-[#28c840]/10 px-4 py-6 text-center">
-                  <span className="flex size-9 items-center justify-center rounded-full bg-[#28c840] text-white">
+                <div className="flex flex-col items-center gap-2 rounded-2xl bg-[var(--color-bg-subtle)] border border-[var(--color-border)] px-4 py-6 text-center">
+                  <span className="flex size-9 items-center justify-center rounded-full bg-[var(--color-fg)] text-[var(--color-fg-inverse)]">
                     <Check className="size-5" />
                   </span>
                   <p className="text-[16px] font-medium text-[var(--color-fg)]">

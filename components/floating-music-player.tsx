@@ -210,7 +210,7 @@ export function FloatingMusicPlayer() {
                 tracks={PLAYLIST}
                 autoPlay={false}
                 glassEffect={true}
-                accent="#10b981"
+                accent="currentColor"
                 className="w-full"
                 onPlayStateChange={handlePlayStateChange}
                 onTrackChange={handleTrackChange}
@@ -229,11 +229,11 @@ export function FloatingMusicPlayer() {
           aria-label={isOpen ? "Close music player" : "Open music player"}
         >
           <Disc3
-            className={`size-6 text-emerald-500 transition-transform duration-700 ${
+            className={`size-6 text-foreground transition-transform duration-700 ${
               isPlaying
-                ? "animate-spin text-emerald-400"
+                ? "animate-spin"
                 : isOpen
-                ? "rotate-90 text-emerald-400"
+                ? "rotate-90"
                 : "group-hover:rotate-45"
             }`}
             style={isPlaying ? { animationDuration: "3s" } : undefined}

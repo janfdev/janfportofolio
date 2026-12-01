@@ -6,6 +6,7 @@ import { DATA, ProjectCategory } from "../../lib/data/resume";
 import { BlurFade } from "../ui/blur-fade";
 import { BLUR_FADE_DELAY } from "../../lib/type";
 import { AnimatePresence, motion } from "motion/react";
+import { SegmentedControl } from "@/components/segmented-control";
 
 const CATEGORIES: ProjectCategory[] = ["All", "Fullstack", "Backend & API"];
 
@@ -16,6 +17,25 @@ const ProjectSection = () => {
     activeCategory === "All"
       ? DATA.projects
       : DATA.projects.filter((p) => p.category === activeCategory);
+
+  const segmentOptions = CATEGORIES.map((cat) => {
+    const count =
+      cat === "All"
+        ? DATA.projects.length
+        : DATA.projects.filter((p) => p.category === cat).length;
+
+    return {
+      value: cat,
+      label: (
+        <span className="inline-flex items-center gap-1.5">
+          <span>{cat}</span>
+          <span className="rounded px-1 py-px font-mono text-[10px] opacity-70 tabular-nums">
+            {count}
+          </span>
+        </span>
+      ),
+    };
+  });
 
   return (
     <section id="projects" className="scroll-mt-28 mt-2 mb-12 w-full">
@@ -28,38 +48,17 @@ const ProjectSection = () => {
             Production web platforms, distributed APIs, and fullstack applications built with modern engineering standards.
           </p>
 
-          {/* Category Filter Pills */}
-          <div className="flex flex-wrap items-center gap-2 pt-3">
-            {CATEGORIES.map((cat) => {
-              const isActive = activeCategory === cat;
-              const count =
-                cat === "All"
-                  ? DATA.projects.length
-                  : DATA.projects.filter((p) => p.category === cat).length;
-
-              return (
-                <button
-                  key={cat}
-                  onClick={() => setActiveCategory(cat)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs font-semibold transition-all duration-200 cursor-pointer ${
-                    isActive
-                      ? "bg-foreground text-background shadow-xs scale-102"
-                      : "bg-muted/40 hover:bg-muted text-muted-foreground hover:text-foreground border border-border/50"
-                  }`}
-                >
-                  <span>{cat}</span>
-                  <span
-                    className={`text-[10px] px-1.5 py-0.2 rounded-full ${
-                      isActive
-                        ? "bg-background/20 text-background"
-                        : "bg-muted-foreground/15 text-muted-foreground"
-                    }`}
-                  >
-                    {count}
-                  </span>
-                </button>
-              );
-            })}
+          {/* Hairline SegmentedControl Category Filter */}
+          <div className="pt-3 max-w-full overflow-x-auto">
+            <SegmentedControl
+              label="Filter projects by category"
+              size="lg"
+              radius="rounded"
+              value={activeCategory}
+              onValueChange={(v) => setActiveCategory(v as ProjectCategory)}
+              options={segmentOptions}
+              className="border-[var(--color-border)] bg-[var(--color-bg-subtle)]"
+            />
           </div>
         </div>
       </BlurFade>
