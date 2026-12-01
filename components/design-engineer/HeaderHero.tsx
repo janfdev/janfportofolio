@@ -20,40 +20,45 @@ export function HeaderHero() {
   };
 
   return (
-    <header className="pt-16 sm:pt-20 pb-10">
-      {/* Top bar with identity, status, and theme toggle */}
-      <div className="flex items-center justify-between gap-4 mb-6">
-        <div className="flex items-center gap-3.5">
-          {/* Portrait avatar */}
-          <div className="relative size-12 shrink-0 rounded-[14px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-xs">
-            <Image
-              src={DATA.avatarUrl}
-              alt={DATA.name}
-              fill
-              className="object-cover"
-              priority
-            />
-          </div>
-
-          <div>
-            <div className="flex items-center gap-2.5 flex-wrap">
-              <h1 className="font-serif text-[22px] sm:text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[var(--color-fg)]">
-                {DATA.name}
-              </h1>
-              <Badge tone="success" outline dot size="sm" className="hidden sm:inline-flex">
-                Available
-              </Badge>
-            </div>
-            <p className="text-[14px] text-[var(--color-fg-secondary)]">
-              {DATA.description} · {DATA.location}
-            </p>
-          </div>
-        </div>
-
-        {/* Right action group: Mobile Theme Toggle & Contact Trigger */}
-        <div className="flex items-center gap-1.5 sm:hidden">
+    <header className="pt-6 sm:pt-16 md:pt-20 pb-8 sm:pb-10">
+      {/* Mobile utility bar: Available status + 44px theme & contact triggers */}
+      <div className="flex items-center justify-between gap-3 mb-5 sm:hidden">
+        <Badge tone="success" outline dot size="sm">
+          Available
+        </Badge>
+        <div className="flex items-center gap-1.5">
           <ModeToggle />
           <ContactDock placement="header" align="end" />
+        </div>
+      </div>
+
+      {/* Identity row: full width on mobile so name & location never squeeze */}
+      <div className="flex items-center gap-3.5 sm:gap-4 mb-6 min-w-0">
+        <div
+          className="relative size-12 shrink-0 rounded-[14px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-xs"
+          aria-hidden="true"
+        >
+          <Image
+            src={DATA.avatarUrl}
+            alt=""
+            fill
+            className="object-cover"
+            priority
+          />
+        </div>
+
+        <div className="min-w-0 flex-1">
+          <div className="flex items-center gap-2.5 flex-wrap">
+            <h1 className="font-serif text-[21px] sm:text-[24px] font-medium leading-[1.2] tracking-[-0.015em] text-[var(--color-fg)]">
+              {DATA.name}
+            </h1>
+            <Badge tone="success" outline dot size="sm" className="hidden sm:inline-flex">
+              Available
+            </Badge>
+          </div>
+          <p className="text-[13.5px] sm:text-[14px] text-[var(--color-fg-secondary)] leading-snug mt-0.5 text-pretty">
+            {DATA.description} · {DATA.location}
+          </p>
         </div>
       </div>
 

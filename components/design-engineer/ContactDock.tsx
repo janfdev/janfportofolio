@@ -79,10 +79,10 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
     <div
       className={cn(
         "relative",
-        placement === "dock" ? "size-10" : "size-10"
+        placement === "dock" ? "size-10" : "size-11 sm:size-10"
       )}
     >
-      {/* Trigger Button: Avatar in floating dock, icon button in mobile header */}
+      {/* Trigger Button: Avatar in floating dock, 44px icon button in mobile header */}
       <button
         type="button"
         onClick={() => {
@@ -95,7 +95,7 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
           "relative flex items-center justify-center cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--color-fg)]",
           placement === "dock"
             ? "size-10 rounded-xl"
-            : "size-9 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-[var(--color-fg)] hover:bg-[var(--color-bg-muted)] transition-colors"
+            : "size-11 sm:size-10 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-[var(--color-fg)] hover:bg-[var(--color-bg-muted)] transition-colors"
         )}
       >
         {placement === "dock" ? (

@@ -75,11 +75,11 @@ export function AboutContent() {
   };
 
   return (
-    <div className="space-y-16 sm:space-y-24 lg:space-y-28">
+    <div className="space-y-12 sm:space-y-20 lg:space-y-24">
       {/* 1. Hero Split: Portrait + Bio */}
-      <section className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
-        {/* Left Column: Portrait with 3D Tilt */}
-        <div className="md:col-span-5 flex flex-col items-center">
+      <section className="grid grid-cols-1 md:grid-cols-12 gap-7 md:gap-8 items-center">
+        {/* Left Column: Portrait with 3D Tilt (second on mobile so bio leads) */}
+        <div className="order-2 md:order-1 md:col-span-5 flex flex-col items-center">
           <motion.div
             ref={cardRef}
             onMouseMove={handleMouseMove}
@@ -91,50 +91,50 @@ export function AboutContent() {
             }}
             whileHover={{ scale: 1.02 }}
             transition={{ duration: 0.2 }}
-            className="relative p-3 rounded-3xl bg-card border border-border/80 shadow-2xl max-w-sm w-full"
+            className="relative p-2.5 sm:p-3 rounded-2xl sm:rounded-3xl bg-card border border-border/80 shadow-md max-w-[280px] sm:max-w-[320px] md:max-w-full w-full"
           >
-            <div className="relative aspect-4/5 w-full overflow-hidden rounded-2xl border border-border/50 bg-zinc-950">
+            <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl sm:rounded-2xl border border-border/50 bg-zinc-950">
               <Image
                 src={DATA.avatarUrl}
                 alt={DATA.name}
                 fill
                 priority
-                sizes="(max-width: 768px) 100vw, 400px"
+                sizes="(max-width: 768px) 280px, 320px"
                 className="object-cover object-top transition-transform duration-700 hover:scale-105"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent opacity-90" />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent opacity-90" />
               
-              <div className="absolute bottom-4 left-4 right-4 text-white space-y-1">
-                <p className="text-base font-bold tracking-tight">{DATA.name}</p>
-                <div className="flex items-center gap-1.5 text-xs text-zinc-300">
-                  <MapPin className="size-3 text-[var(--color-accent)]" />
+              <div className="absolute bottom-3.5 left-3.5 right-3.5 text-white space-y-0.5">
+                <p className="text-sm sm:text-base font-bold tracking-tight">{DATA.name}</p>
+                <div className="flex items-center gap-1.5 text-xs text-zinc-200">
+                  <MapPin className="size-3 shrink-0" aria-hidden="true" />
                   <span>{DATA.location}</span>
                 </div>
               </div>
             </div>
 
             {/* Status Indicator */}
-            <div className="mt-3 px-3.5 py-2.5 rounded-xl bg-muted/60 border border-border/40 flex items-center justify-between text-xs">
-              <span className="flex items-center gap-2 text-muted-foreground font-medium">
+            <div className="mt-2.5 px-3 py-2 rounded-xl bg-muted/60 border border-border/40 flex items-center justify-between gap-2 text-xs">
+              <span className="flex items-center gap-1.5 text-muted-foreground font-medium shrink-0">
                 <span className="size-2 rounded-full bg-[var(--color-success)]" aria-hidden="true" />
                 <span>Status</span>
               </span>
-              <span className="text-foreground font-semibold">Available for Hire & Projects</span>
+              <span className="text-foreground font-semibold truncate">Available for Hire</span>
             </div>
           </motion.div>
         </div>
 
         {/* Right Column: Narrative Biography */}
-        <div className="md:col-span-7 space-y-5">
+        <div className="order-1 md:order-2 md:col-span-7 space-y-4 sm:space-y-5">
           <p className="font-mono text-[12px] font-medium text-[var(--color-accent-text)] uppercase tracking-[0.08em]">
             About Me
           </p>
 
-          <h1 className="font-serif text-2xl sm:text-4xl font-medium tracking-[-0.015em] text-foreground leading-[1.15]">
+          <h1 className="font-serif text-[26px] sm:text-3xl md:text-[32px] font-medium tracking-[-0.015em] text-foreground leading-[1.15]">
             Engineering resilient systems and modern web experiences.
           </h1>
 
-          <div className="space-y-4 text-muted-foreground text-sm sm:text-base leading-relaxed">
+          <div className="space-y-3.5 text-muted-foreground text-sm sm:text-[15px] leading-relaxed">
             <p>
               I am <span className="text-foreground font-semibold">{DATA.name}</span>, a Full-Stack Engineer and System Architect based in Indonesia. I design and build end-to-end applications that unify intuitive interfaces with high-performance backends.
             </p>
@@ -147,12 +147,12 @@ export function AboutContent() {
           </div>
 
           {/* Socials & Actions */}
-          <div className="flex flex-wrap items-center gap-3 pt-2">
+          <div className="flex flex-wrap items-center gap-2 sm:gap-2.5 pt-1">
             <Link
               href="/contact"
-              className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-foreground text-background font-semibold text-xs sm:text-sm shadow-sm transition-all hover:opacity-90 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-4 py-2 rounded-xl bg-foreground text-background font-semibold text-xs sm:text-sm shadow-xs transition-all hover:opacity-90 active:scale-95"
             >
-              <Mail className="size-4" />
+              <Mail className="size-4" aria-hidden="true" />
               <span>Get in Touch</span>
             </Link>
 
@@ -160,9 +160,9 @@ export function AboutContent() {
               href={DATA.contact.social.GitHub.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card/60 hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-colors shadow-xs"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 rounded-xl border border-border/80 bg-card/60 hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-colors shadow-xs"
             >
-              <Github className="size-4" />
+              <Github className="size-4" aria-hidden="true" />
               <span>GitHub</span>
             </a>
 
@@ -170,9 +170,9 @@ export function AboutContent() {
               href={DATA.contact.social.LinkedIn.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl border border-border/80 bg-card/60 hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-colors shadow-xs"
+              className="inline-flex items-center justify-center gap-2 min-h-[44px] sm:min-h-[40px] px-3.5 py-2 rounded-xl border border-border/80 bg-card/60 hover:bg-muted text-xs sm:text-sm font-semibold text-foreground transition-colors shadow-xs"
             >
-              <Linkedin className="size-4" />
+              <Linkedin className="size-4" aria-hidden="true" />
               <span>LinkedIn</span>
             </a>
           </div>

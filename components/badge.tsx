@@ -4,6 +4,7 @@ import * as React from "react";
 import { NumberRoll } from "./number-roll";
 import { TextMorph } from "./text-morph";
 import { EASE_OUT, useInteractionReducedMotion } from "./ui-interaction-motion";
+import { cn } from "@/lib/utils";
 
 export type BadgeTone = "neutral" | "primary" | "success" | "warning" | "danger";
 
@@ -72,11 +73,13 @@ export function Badge({
 
   const badge = (
     <span
-      className={`inline-flex shrink-0 items-center whitespace-nowrap rounded-md font-mono font-medium tabular-nums transition-[background-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] [&_svg]:size-3 ${
-        sm ? "h-5 gap-1 px-1.5 text-[11px]" : "h-6 gap-1.5 px-2 text-[11.5px]"
-      } ${isCount ? (sm ? "min-w-5 justify-center" : "min-w-6 justify-center") : ""} ${
-        outline ? LINE[tone] : FILL[tone]
-      } ${className}`}
+      className={cn(
+        "inline-flex shrink-0 items-center whitespace-nowrap rounded-md font-mono font-medium tabular-nums transition-[background-color,color,box-shadow] duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] [&_svg]:size-3",
+        sm ? "h-5 gap-1 px-1.5 text-[11px]" : "h-6 gap-1.5 px-2 text-[11.5px]",
+        isCount ? (sm ? "min-w-5 justify-center" : "min-w-6 justify-center") : "",
+        outline ? LINE[tone] : FILL[tone],
+        className
+      )}
       {...props}
     >
       {dot && (

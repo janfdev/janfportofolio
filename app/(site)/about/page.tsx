@@ -12,7 +12,7 @@ export const metadata: Metadata = {
 
 export default function AboutPage() {
   return (
-    <main className="min-h-screen pt-14 sm:pt-16 pb-10 px-5 sm:px-6 max-w-[720px] mx-auto">
+    <main className="min-h-screen pt-6 sm:pt-14 pb-10 px-5 sm:px-6 max-w-[720px] mx-auto">
       <SiteSubpageNav />
       <AboutContent />
       <Footer />

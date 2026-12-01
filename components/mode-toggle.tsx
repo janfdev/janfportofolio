@@ -13,7 +13,7 @@ export function ModeToggle() {
       type="button"
       size="icon"
       aria-label="Toggle theme"
-      className="px-2 cursor-pointer"
+      className="size-11 sm:size-10 cursor-pointer"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
     >
       <SunIcon className="h-[1.2rem] w-[1.2rem] text-neutral-800 dark:hidden dark:text-neutral-200" />

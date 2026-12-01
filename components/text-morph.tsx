@@ -179,7 +179,7 @@ export function TextMorph({ children: text, duration = 460, direction = "up", an
 
   return (
     <span ref={rootRef} className={`relative inline-block ${className}`} {...props}>
-      <span className="sr-only">{text}</span>
+      <span className="sr-only select-none">{text}</span>
       {words.map((word, w) => (
         <span key={w} aria-hidden="true" className="inline-block whitespace-pre">
           {word.map((g) => (
