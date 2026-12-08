@@ -32,19 +32,20 @@ const fontMono = FontMono({
 export const metadata: Metadata = {
   metadataBase: new URL(DATA.url),
   title: {
-    default: `${DATA.name} | Fullstack Developer & System Architect`,
+    default: `${DATA.name} | Software Engineer & Fullstack Developer`,
     template: `%s | ${DATA.name}`
   },
   description:
-    "Portfolio resmi Rizqi Noor Fauzan (janfdev) - Fullstack Developer yang membangun aplikasi web scalable end-to-end, RESTful APIs, dan modern interactive user experiences.",
+    "Portfolio Rizqi Noor Fauzan (janfdev), Software Engineer & Fullstack Developer di Cirebon, Indonesia. Fullstack Developer di Raxza Global Technology, 2x award winner (3rd Place ASTA 2026 EKRAF & 2nd Place Ficpactcup Web Dev), BNSP Certified. Membangun aplikasi web end-to-end dengan Next.js, NestJS, dan PostgreSQL.",
   keywords: [
     "Rizqi Noor Fauzan",
     "janfdev",
-    "Fullstack Developer Indonesia",
-    "AI Agent Systems",
-    "System Architect",
-    "Next.js Craftsman",
-    "Portfolio Developer"
+    "Software Engineer Indonesia",
+    "Fullstack Developer Cirebon",
+    "Next.js Developer",
+    "NestJS",
+    "PostgreSQL",
+    "Portfolio Developer Indonesia"
   ],
   authors: [{ name: DATA.name, url: DATA.url }],
   creator: DATA.name,
@@ -53,28 +54,28 @@ export const metadata: Metadata = {
     canonical: "/"
   },
   openGraph: {
-    title: `${DATA.name} | Fullstack Developer & System Architect`,
+    title: `${DATA.name} | Software Engineer & Fullstack Developer`,
     description:
-      "Jelajahi proyek web interaktif, pengalaman enterprise & kampus, serta arsitektur fullstack yang dibangun oleh Rizqi Noor Fauzan.",
+      "Software Engineer & Fullstack Developer di Raxza Global Technology. Lihat case study Smartseum, Library UMC, dan GWS CareFlow, plus penghargaan ASTA 2026 (EKRAF) dan Ficpactcup.",
     url: DATA.url,
     siteName: `${DATA.name} Portfolio`,
     locale: "id_ID",
     type: "website",
     images: [
       {
-        url: "/profiless.png",
-        width: 800,
-        height: 800,
+        url: "/og.png",
+        width: 1200,
+        height: 630,
         alt: `${DATA.name} - Fullstack Developer`
       }
     ]
   },
   twitter: {
     card: "summary_large_image",
-    title: `${DATA.name} | Fullstack Developer`,
+    title: `${DATA.name} | Software Engineer & Fullstack Developer`,
     description:
-      "Portfolio resmi, proyek unggulan (Smartseum, Quavity, API Public), dan pengalaman kerja Fullstack Developer.",
-    images: ["/profiless.png"],
+      "Portfolio, case study (Smartseum, Library UMC, API Public), pengalaman di Raxza Global Technology, dan penghargaan ASTA 2026 & Ficpactcup.",
+    images: ["/og.png"],
     creator: "@janfdev"
   },
   robots: {
@@ -139,10 +140,10 @@ export default function RootLayout({
                 DATA.contact.social.GitHub.url,
                 DATA.contact.social.LinkedIn.url
               ],
-              jobTitle: "Fullstack Developer",
+              jobTitle: "Software Engineer & Fullstack Developer",
               worksFor: {
                 "@type": "Organization",
-                name: "Library UMC"
+                name: "Raxza Global Technology"
               },
               knowsAbout: [
                 "Next.js",

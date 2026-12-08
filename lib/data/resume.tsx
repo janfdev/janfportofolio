@@ -6,11 +6,11 @@ export type ProjectCategory = "All" | "Fullstack" | "Backend & API" | "AI & Syst
 export const DATA = {
   name: "Rizqi Noor Fauzan",
   initials: "RF",
-  url: "https://rizqinoorfauzan.my.id",
-  location: "Losari, Indonesia",
+  url: "https://www.janfdev.tech",
+  location: "Cirebon, Indonesia",
   locationLink:
-    "https://www.google.com/maps/place/Losari,+Brebes+Regency,+Central+Java/@-6.885098,109.086626,12z/data=!3m1!4b1!4m6!3m5!1s0x2e6f7c8d9f8a0b5b:0x2c7d9f8a0b5b9f8a!8m2!3d-6.885098!4d109.086626!16zL20vMDJwNnVq",
-  description: "Fullstack Developer",
+    "https://www.google.com/maps/place/Cirebon,+West+Java,+Indonesia",
+  description: "Software Engineer & Fullstack Developer",
   summary: `I’m a **Full-Stack Developer** with a strong foundation in **frontend development** and growing expertise in **backend and system design**.
 
 I build **end-to-end web applications**, from crafting responsive user interfaces to developing scalable APIs and handling **database design & migration**.
@@ -66,6 +66,30 @@ Currently, I’m exploring **deployment** and **containerization** to strengthen
   },
 
   work: [
+    {
+      slug: "raxza-global-technology",
+      company: "Raxza Global Technology",
+      href: "https://github.com/janfdev",
+      badges: [],
+      location: "Indonesia",
+      title: "Fullstack Developer",
+      logoUrl: "/icon-512.png",
+      start: "Apr 2026",
+      end: "Present",
+      summary: "Building a large-scale enterprise operations and analytics platform with Next.js, NestJS, and PostgreSQL.",
+      highlights: [
+        "Developing end-to-end operational workflows and executive reporting features.",
+        "Building fullstack features with Next.js (TypeScript), NestJS, Prisma, and PostgreSQL.",
+        "Implementing session-based authentication, role-based access control, and approval workflows."
+      ],
+      techStack: ["Next.js", "TypeScript", "NestJS", "Prisma", "PostgreSQL"],
+      activityImages: [] as { src: string; caption: string }[],
+      description: `
+Fullstack Developer at Raxza Global Technology, working on a large-scale enterprise operations and analytics platform built with Next.js (TypeScript), NestJS, Prisma, and PostgreSQL.
+
+The platform supports end-to-end operational workflows and executive reporting, with session-based authentication, multi-role access control, data-scope isolation, and auditable approval workflows.
+`
+    },
     {
       slug: "library-umc",
       company: "Library UMC",

@@ -28,6 +28,23 @@ export interface CertificateItem {
 
 export const CERTIFICATES_DATA: CertificateItem[] = [
   {
+    id: "cert-asta-2026",
+    slug: "asta-2026-ekraf",
+    title: "3rd Place Winner - ASTA 2026",
+    issuer: "EKRAF / Kementerian Ekonomi Kreatif",
+    year: "2026",
+    category: "Award",
+    summary:
+      "3rd place at ASTA 2026 (EKRAF) with RERASA, a startup product built and presented with the team.",
+    details:
+      "Awarded 3rd place at ASTA 2026, organized by EKRAF (Kementerian Ekonomi Kreatif), for RERASA. Also a 2nd Place winner at the Ficpactcup Web Development Competition with SmartSeum.",
+    highlights: [
+      "Built and presented the RERASA product to the judging panel",
+      "2nd Place - Ficpactcup Web Development Competition (SmartSeum)",
+    ],
+    skills: ["Product Development", "Web Development", "Pitching"],
+  },
+  {
     id: "cert-1",
     slug: "national-web-innovation-hackathon",
     title: "1st Place Winner - National Web Innovation Hackathon",

@@ -1,11 +1,14 @@
 import type { MetadataRoute } from "next";
+import { DATA } from "@/lib/data/resume";
 
 export default function robots(): MetadataRoute.Robots {
   return {
     rules: {
       userAgent: "*",
-      allow: "/"
+      allow: "/",
+      disallow: "/blog",
     },
-    sitemap: "https://rizqinoorfauzan.my.id/sitemap.xml"
+    sitemap: `${DATA.url}/sitemap.xml`,
+    host: DATA.url,
   };
 }

@@ -65,20 +65,18 @@ export function HeaderHero() {
       {/* Editorial Bio Copy */}
       <div className="flex flex-col gap-4 text-[16px] leading-[1.65] text-[var(--color-fg)]">
         <p>
-          I am a Full-Stack Developer and Systems Architect based in Indonesia. I engineer end-to-end web applications with a focus on strict type safety, resilient database design, and autonomous AI-driven pipelines.
+          I am a Software Engineer & Fullstack Developer based in Cirebon, Indonesia. I build end-to-end web applications with Next.js, NestJS, and PostgreSQL — with strict type safety, resilient database design, and tested, production-ready code.
         </p>
 
         <p>
-          Currently developing systems at{" "}
-          <a
-            href="https://umc.ac.id/"
-            target="_blank"
-            rel="noopener noreferrer"
+          Currently a Fullstack Developer at{" "}
+          <Link
+            href="/experience/raxza-global-technology"
             className="group relative inline-flex items-center gap-0.5 font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors"
           >
-            Library UMC
-          </a>{" "}
-          and previously built interfaces for{" "}
+            Raxza Global Technology
+          </Link>{" "}
+          and previously built the library system at Library UMC and interfaces for{" "}
           <a
             href="https://uinssc.ac.id/"
             target="_blank"
