@@ -6,7 +6,7 @@ export type ProjectCategory = "All" | "Fullstack" | "Backend & API" | "AI & Syst
 export const DATA = {
   name: "Rizqi Noor Fauzan",
   initials: "RF",
-  url: "https://www.janfdev.tech",
+  url: "https://rizqinoorfauzan.my.id",
   location: "Cirebon, Indonesia",
   locationLink:
     "https://www.google.com/maps/place/Cirebon,+West+Java,+Indonesia",
