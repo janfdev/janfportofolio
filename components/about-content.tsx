@@ -84,6 +84,32 @@ export function AboutContent() {
               {DATA.location}
             </span>
           </figcaption>
+          <div className="mt-4 flex flex-wrap items-center gap-2">
+            <Link
+              href="/contact"
+              className="inline-flex min-h-[40px] items-center rounded-full bg-[var(--color-fg)] px-4 py-2 text-[12.5px] font-medium text-[var(--color-fg-inverse)] transition-opacity hover:opacity-90"
+            >
+              Get in touch
+            </Link>
+            <a
+              href={DATA.contact.social.GitHub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[var(--color-border)] px-4 py-2 text-[12.5px] font-medium text-[var(--color-fg)] transition-colors hover:border-[var(--color-border-strong)]"
+            >
+              GitHub
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+            <a
+              href={DATA.contact.social.LinkedIn.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex min-h-[40px] items-center gap-1 rounded-full border border-[var(--color-border)] px-4 py-2 text-[12.5px] font-medium text-[var(--color-fg)] transition-colors hover:border-[var(--color-border-strong)]"
+            >
+              LinkedIn
+              <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </div>
         </figure>
 
         <div className="space-y-4 text-[15px] leading-[1.7] text-[var(--color-fg-secondary)] sm:col-span-7">
@@ -114,21 +140,23 @@ export function AboutContent() {
             certification.
           </p>
 
-          <dl className="divide-y divide-[var(--color-border)] border-y border-[var(--color-border)] pt-1">
-            {FACTS.map((fact) => (
-              <div
-                key={fact.label}
-                className="grid grid-cols-[110px_1fr] gap-3 py-2.5 text-[13px]"
-              >
-                <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-secondary)] pt-0.5">
-                  {fact.label}
-                </dt>
-                <dd className="text-[var(--color-fg)]">{fact.value}</dd>
-              </div>
-            ))}
-          </dl>
         </div>
       </section>
+
+      {/* Facts, full width so the portrait and biography columns stay balanced */}
+      <dl className="grid grid-cols-1 gap-x-10 border-y border-[var(--color-border)] sm:grid-cols-2">
+        {FACTS.map((fact) => (
+          <div
+            key={fact.label}
+            className="grid grid-cols-[110px_1fr] gap-3 border-b border-[var(--color-border)] py-3 text-[13px] last:border-b-0 sm:[&:nth-last-child(2)]:border-b-0"
+          >
+            <dt className="font-mono text-[11px] uppercase tracking-wider text-[var(--color-fg-secondary)] pt-0.5">
+              {fact.label}
+            </dt>
+            <dd className="text-[var(--color-fg)]">{fact.value}</dd>
+          </div>
+        ))}
+      </dl>
 
       {/* Stats */}
       <section aria-label="Highlights in numbers" className="border-y border-[var(--color-border)]">
