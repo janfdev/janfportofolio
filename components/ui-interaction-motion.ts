@@ -1,3 +1,7 @@
+/* eslint-disable -- Hairline UI vendor component (MIT), kept verbatim */
+// Hairline UI · magnifying-dock · MIT License
+// Copyright (c) 2026 Hairline UI · https://hairlineui.com/license#components
+
 'use client';
 
 import * as React from 'react';

@@ -7,6 +7,7 @@ import { SiteSubpageNav } from "@/components/design-engineer/SiteSubpageNav";
 import { Footer } from "@/components/design-engineer/Footer";
 import { Badge } from "@/components/badge";
 import { SvglGitHub, SvglLinkedIn, SvglGmail } from "@/components/design-engineer/SvglIcons";
+import { toast } from "@/components/toast-stack";
 
 const inputClassName =
   "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3.5 py-2.5 text-[14px] text-[var(--color-fg)] placeholder:text-[var(--color-fg-secondary)]/70 outline-none transition-colors focus:border-[var(--color-border-strong)] focus:bg-[var(--color-bg)]";
@@ -27,6 +28,7 @@ export default function ContactPage() {
   const handleCopyEmail = async () => {
     try {
       await navigator.clipboard.writeText(DATA.contact.email);
+      toast.success("Email copied", { description: DATA.contact.email });
       setCopied(true);
       setTimeout(() => setCopied(false), 2500);
     } catch {

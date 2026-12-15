@@ -5,6 +5,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DATA } from "@/lib/data/resume";
 import { ToolsIUse } from "@/components/design-engineer/ToolsIUse";
 import { ExperienceTimeline } from "@/components/experience-timeline";
+import { StatsBand } from "@/components/stats-band";
 
 const FACTS = [
   { label: "Currently", value: "Fullstack Developer at Raxza Global Technology" },
@@ -127,6 +128,18 @@ export function AboutContent() {
             ))}
           </dl>
         </div>
+      </section>
+
+      {/* Stats */}
+      <section aria-label="Highlights in numbers" className="border-y border-[var(--color-border)]">
+        <StatsBand
+          stats={[
+            { value: 2, suffix: "x", label: "Award winner (ASTA & Ficpactcup)" },
+            { value: 5, label: "Featured projects shipped" },
+            { value: 4, label: "Engineering roles so far" },
+            { value: 1, label: "BNSP certification" },
+          ]}
+        />
       </section>
 
       {/* Principles */}

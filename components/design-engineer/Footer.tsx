@@ -7,6 +7,7 @@ import { Check } from "lucide-react";
 import { DATA } from "@/lib/data/resume";
 import { SvglGitHub, SvglLinkedIn, SvglGmail } from "./SvglIcons";
 import { IconoirCopy } from "./IconoirIcons";
+import { toast } from "@/components/toast-stack";
 
 export function Footer() {
   const [time, setTime] = useState("");
@@ -33,6 +34,7 @@ export function Footer() {
 
   const copyEmail = () => {
     navigator.clipboard.writeText(DATA.contact.email);
+    toast.success("Email copied", { description: DATA.contact.email });
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
