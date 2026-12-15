@@ -154,7 +154,7 @@ export function HeaderHero() {
             href="/projects/smartseum"
             className="group relative inline-flex items-center gap-0.5 font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors"
           >
-            Smartseum
+            SmartSeum
           </Link>{" "}
           and{" "}
           <Link

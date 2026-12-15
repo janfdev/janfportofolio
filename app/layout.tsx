@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: `${DATA.name} | Software Engineer & Fullstack Developer`,
     description:
-      "Portfolio, case study (Smartseum, Library UMC, API Public), pengalaman di Raxza Global Technology, dan penghargaan ASTA 2026 & Ficpactcup.",
+      "Portfolio, case study (SmartSeum, Library UMC, API Public), pengalaman di Raxza Global Technology, dan penghargaan ASTA 2026 & Ficpactcup.",
     images: ["/og.png"],
     creator: "@janfdev"
   },

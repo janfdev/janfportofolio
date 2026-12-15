@@ -159,7 +159,7 @@ export default async function AwardDetailPage({ params }: PageProps) {
           <h2 className="text-[13px] font-mono uppercase tracking-wider text-[var(--color-fg-secondary)]">
             Overview
           </h2>
-          <p className="text-[15px] leading-relaxed text-[var(--color-fg)]/90">
+          <p className="max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-fg)]/90">
             {item.details}
           </p>
         </section>

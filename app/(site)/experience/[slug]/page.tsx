@@ -128,7 +128,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
           <h2 className="text-[13px] font-mono uppercase tracking-wider text-[var(--color-fg-secondary)]">
             Role & Responsibilities
           </h2>
-          <p className="text-[15px] leading-relaxed text-[var(--color-fg)]/90 whitespace-pre-line">
+          <p className="max-w-[62ch] text-[15px] leading-relaxed text-[var(--color-fg)]/90 whitespace-pre-line">
             {item.description.trim()}
           </p>
         </section>

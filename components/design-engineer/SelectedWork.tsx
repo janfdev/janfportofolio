@@ -75,7 +75,7 @@ export function SelectedWork() {
             onClick={() => scroll("left")}
             disabled={!canScrollLeft}
             aria-label="Previous work items"
-            className="flex size-8 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="flex size-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
             <ChevronLeft className="size-4" aria-hidden="true" />
           </button>
@@ -84,7 +84,7 @@ export function SelectedWork() {
             onClick={() => scroll("right")}
             disabled={!canScrollRight}
             aria-label="Next work items"
-            className="flex size-8 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
+            className="flex size-11 items-center justify-center rounded-full border border-[var(--color-border)] text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] disabled:opacity-30 disabled:pointer-events-none cursor-pointer"
           >
             <ChevronRight className="size-4" aria-hidden="true" />
           </button>

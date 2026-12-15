@@ -175,7 +175,7 @@ Implemented REST API integration to handle dynamic data rendering and user inter
 
   projects: [
     {
-      title: "Smartseum",
+      title: "SmartSeum",
       slug: "smartseum",
       description: "Interactive 3D Museum & Heritage Exploration Platform with Real-time AI Assistant",
       category: "Fullstack" as const,
@@ -194,7 +194,7 @@ Implemented REST API integration to handle dynamic data rendering and user inter
         { label: "Exhibit Assets", value: "3D + WebP" },
         { label: "Auth Flow", value: "OAuth & Session" }
       ],
-      overview: "Smartseum bridges physical museum curation with modern digital experiences. Visitors explore museum galleries through interactive 3D models and consult an AI conversational companion capable of explaining historical provenance and cultural significance in real time.",
+      overview: "SmartSeum bridges physical museum curation with modern digital experiences. Visitors explore museum galleries through interactive 3D models and consult an AI conversational companion capable of explaining historical provenance and cultural significance in real time.",
       tags: ["Next.js", "React 19", "Drizzle ORM", "Neon Postgres", "Better-Auth", "Gemini AI"],
       tagsIcon: [
         "/assets/icon/nextjs.svg",
@@ -246,7 +246,7 @@ Implemented REST API integration to handle dynamic data rendering and user inter
       github: "https://github.com/janfdev/quavity"
     },
     {
-      title: "API PUBLIC",
+      title: "API Public",
       slug: "api-public",
       description: "High-Throughput Open REST API Gateway & Developer Testing Sandbox",
       category: "Backend & API" as const,

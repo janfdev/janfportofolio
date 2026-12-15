@@ -25,7 +25,7 @@ const DIRECTORY_ITEMS: DirectoryItem[] = [
       "Explore 6 end-to-end web applications, distributed backends, 3D interactive platforms, and autonomous agent systems with source code and live deployments.",
     href: "/work",
     actionText: "Explore Projects Archive",
-    tags: ["Smartseum", "Quavity", "API Public", "Nota-Wota"],
+    tags: ["SmartSeum", "Quavity", "API Public", "Nota-Wota"],
     icon: FolderGit2,
   },
   {
