@@ -9,6 +9,7 @@ import { DATA } from "@/lib/data/resume";
 import { ContactDock } from "./ContactDock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Badge } from "@/components/badge";
+import { Dialog } from "@/components/hairline/dialog";
 
 export function HeaderHero() {
   const [copied, setCopied] = useState(false);
@@ -34,18 +35,36 @@ export function HeaderHero() {
 
       {/* Identity row: full width on mobile so name & location never squeeze */}
       <div className="flex items-center gap-3.5 sm:gap-4 mb-6 min-w-0">
-        <div
-          className="relative size-12 shrink-0 rounded-[14px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-xs"
-          aria-hidden="true"
+        <Dialog
+          title={DATA.name}
+          description={`${DATA.description} · ${DATA.location}`}
+          size="sm"
+          trigger={
+            <button
+              type="button"
+              aria-label={`Lihat foto profil ${DATA.name}`}
+              className="relative size-12 shrink-0 rounded-[14px] overflow-hidden border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-xs cursor-pointer transition-transform hover:scale-[1.03] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+            >
+              <Image
+                src={DATA.avatarUrl}
+                alt=""
+                fill
+                className="object-cover"
+                priority
+              />
+            </button>
+          }
         >
-          <Image
-            src={DATA.avatarUrl}
-            alt=""
-            fill
-            className="object-cover"
-            priority
-          />
-        </div>
+          <div className="relative aspect-square w-full overflow-hidden rounded-2xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+            <Image
+              src={DATA.avatarUrl}
+              alt={`Foto profil ${DATA.name}`}
+              fill
+              sizes="(max-width: 640px) 92vw, 400px"
+              className="object-cover"
+            />
+          </div>
+        </Dialog>
 
         <div className="min-w-0 flex-1">
           <div className="flex items-center gap-2.5 flex-wrap">

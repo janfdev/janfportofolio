@@ -68,17 +68,24 @@ export default async function AwardDetailPage({ params }: PageProps) {
       ? sameCategoryItems[categoryIdx + 1]
       : null;
 
-  const certificatePhotos = item.certificateImage
-    ? [
-        {
-          src: item.certificateImage,
-          caption: item.year
-            ? `${item.title} (${item.issuer}, ${item.year})`
-            : `${item.title} (${item.issuer})`,
-          alt: `Certificate image for ${item.title}`,
-        },
-      ]
-    : [];
+  const certificatePhotos = [
+    ...(item.certificateImage
+      ? [
+          {
+            src: item.certificateImage,
+            caption: item.year
+              ? `${item.title} (${item.issuer}, ${item.year})`
+              : `${item.title} (${item.issuer})`,
+            alt: `Certificate image for ${item.title}`,
+          },
+        ]
+      : []),
+    ...(item.certificateImages ?? []).map((photo) => ({
+      src: photo.src,
+      caption: photo.caption,
+      alt: photo.caption,
+    })),
+  ];
 
   return (
     <main className="min-h-screen pt-14 sm:pt-16 pb-10 px-5 sm:px-6 max-w-[720px] mx-auto">

@@ -25,6 +25,7 @@ export interface CertificateItem {
   highlights?: string[];
   skills?: string[];
   certificateImage?: string;
+  certificateImages?: ActivityPhoto[];
   activityImages?: ActivityPhoto[];
 }
 
@@ -65,6 +66,14 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
       "Built with Next.js, Drizzle, and Cloudinary for fast loading and seamless mobile responsiveness inside museum environments",
     ],
     skills: ["Next.js", "Drizzle", "Cloudinary", "UX Design"],
+    certificateImage: "/certificates/ficpactcup-rizqi-noor-fauzan.jpg",
+    certificateImages: [
+      {
+        src: "/certificates/ficpactcup-tim-bebas-jan.jpg",
+        caption:
+          "Sertifikat Pemenang Juara 2 Web Development (Mahasiswa) — Tim Bebas Jan, Ficpactcup FILKOM Soegijapranata University",
+      },
+    ],
   },
   {
     id: "cert-bnsp-junior-web-developer",
