@@ -109,6 +109,7 @@ const TECH_REGISTRY: Record<string, TechIconMeta> = {
     key: "php",
     label: "PHP",
     src: "/assets/icon/php.svg",
+    invertInDark: true,
   },
   typescript: {
     key: "typescript",

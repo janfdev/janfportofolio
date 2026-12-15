@@ -153,7 +153,7 @@ export default function ProjectCard({
                               alt={tech.label}
                               width={18}
                               height={18}
-                              className={`size-4.5 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
+                              className={`size-4.5 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.invertInDark ? " dark:invert" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
                               unoptimized
                             />
                           </div>

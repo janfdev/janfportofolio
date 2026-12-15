@@ -254,7 +254,7 @@ export default async function ProjectDetailPage({ params }: PageProps) {
                       height={16}
                       unoptimized
                       aria-hidden="true"
-                      className={`size-4 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
+                      className={`size-4 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.invertInDark ? " dark:invert" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
                     />
                   )}
                   <span>{tech.label}</span>

@@ -149,7 +149,7 @@ export function SelectedWork() {
                                   height={12}
                                   unoptimized
                                   aria-hidden="true"
-                                  className={`size-3 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[2px]" : ""}`}
+                                  className={`size-3 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.invertInDark ? " dark:invert" : ""}${tech.rounded ? " rounded-[2px]" : ""}`}
                                 />
                               )}
                               <span>{tech.label}</span>
