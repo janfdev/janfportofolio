@@ -4,6 +4,8 @@ export interface TechIconMeta {
   src: string;
   /** True for monochrome white SVGs (*_dark.svg) that need inversion in Light Mode. */
   invertInLight?: boolean;
+  /** True for black line icons (Iconoir) that need inversion in Dark Mode. */
+  invertInDark?: boolean;
   rounded?: boolean;
 }
 
@@ -118,6 +120,37 @@ const TECH_REGISTRY: Record<string, TechIconMeta> = {
     label: "NestJS",
     src: "/assets/icon/nestjs.svg",
   },
+  // Generic skill icons from iconoir.com (line icons, black stroke)
+  "iconoir-rocket": {
+    key: "iconoir-rocket",
+    label: "Product Development",
+    src: "/assets/icon/iconoir-rocket.svg",
+    invertInDark: true,
+  },
+  "iconoir-graph-up": {
+    key: "iconoir-graph-up",
+    label: "Business Model Validation",
+    src: "/assets/icon/iconoir-graph-up.svg",
+    invertInDark: true,
+  },
+  "iconoir-presentation": {
+    key: "iconoir-presentation",
+    label: "Pitching",
+    src: "/assets/icon/iconoir-presentation.svg",
+    invertInDark: true,
+  },
+  "iconoir-design-nib": {
+    key: "iconoir-design-nib",
+    label: "UI/UX Design",
+    src: "/assets/icon/iconoir-design-nib.svg",
+    invertInDark: true,
+  },
+  "iconoir-code-brackets": {
+    key: "iconoir-code-brackets",
+    label: "Web Development",
+    src: "/assets/icon/iconoir-code-brackets.svg",
+    invertInDark: true,
+  },
 };
 
 const TAG_TO_KEY: Record<string, string> = {
@@ -157,6 +190,12 @@ const TAG_TO_KEY: Record<string, string> = {
   typescript: "typescript",
   nestjs: "nestjs",
   "react.js": "react",
+  "product development": "iconoir-rocket",
+  "business model validation": "iconoir-graph-up",
+  pitching: "iconoir-presentation",
+  "ui/ux design": "iconoir-design-nib",
+  "ux design": "iconoir-design-nib",
+  "web development": "iconoir-code-brackets",
 };
 
 function iconKeyFromPath(iconPath: string): string {

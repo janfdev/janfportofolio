@@ -47,6 +47,16 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
       "MVP UI/UX design: prototyped the Partner Portal dashboard tracking transaction volumes, recovered revenue (GMV), and prevented organic waste (CO2 reduction)",
     ],
     skills: ["Product Development", "Business Model Validation", "Pitching", "UI/UX Design"],
+    activityImages: [
+      {
+        src: "/activities/asta-2026-para-juara.jpg",
+        caption: "Foto bareng para juara ASTA 2026 di Grage Mall Cirebon",
+      },
+      {
+        src: "/activities/asta-2026-panggung.jpg",
+        caption: "Foto bareng di panggung IDE.IND bersama Kementerian Ekonomi Kreatif (EKRAF)",
+      },
+    ],
   },
   {
     id: "award-ficpactcup",

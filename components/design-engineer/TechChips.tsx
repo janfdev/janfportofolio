@@ -23,7 +23,7 @@ export function TechChips({ items }: { items: readonly string[] }) {
                 height={14}
                 unoptimized
                 aria-hidden="true"
-                className={`size-3.5 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
+                className={`size-3.5 shrink-0 object-contain${tech.invertInLight ? " invert dark:invert-0" : ""}${tech.invertInDark ? " dark:invert" : ""}${tech.rounded ? " rounded-[3px]" : ""}`}
               />
             )}
             <span>{item}</span>
