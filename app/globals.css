@@ -296,3 +296,10 @@ dialog::backdrop {
   background-color: rgba(0, 0, 0, 0.72);
   backdrop-filter: blur(4px);
 }
+
+/* Magic UI AnimatedThemeToggler: view-transition reveal */
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}

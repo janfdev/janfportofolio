@@ -1,23 +1,31 @@
 "use client";
 
-import { Button } from "./ui/button";
-import { MoonIcon, SunIcon } from "lucide-react";
+import * as React from "react";
 import { useTheme } from "next-themes";
+import { AnimatedThemeToggler } from "./ui/animated-theme-toggler";
 
 export function ModeToggle() {
   const { resolvedTheme, setTheme } = useTheme();
+  const [mounted, setMounted] = React.useState(false);
+
+  React.useEffect(() => setMounted(true), []);
+
+  if (!mounted) {
+    return (
+      <button
+        type="button"
+        aria-label="Toggle theme"
+        className="inline-flex size-11 sm:size-10 items-center justify-center rounded-md"
+      />
+    );
+  }
 
   return (
-    <Button
-      variant={"ghost"}
-      type="button"
-      size="icon"
+    <AnimatedThemeToggler
+      theme={resolvedTheme === "dark" ? "dark" : "light"}
+      onThemeChange={setTheme}
       aria-label="Toggle theme"
-      className="size-11 sm:size-10 cursor-pointer"
-      onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
-    >
-      <SunIcon className="h-[1.2rem] w-[1.2rem] text-neutral-800 dark:hidden dark:text-neutral-200" />
-      <MoonIcon className="hidden h-[1.2rem] w-[1.2rem] text-neutral-800 dark:block dark:text-neutral-200" />
-    </Button>
+      className="inline-flex size-11 sm:size-10 items-center justify-center rounded-md cursor-pointer text-neutral-800 dark:text-neutral-200 hover:bg-[var(--color-bg-hover)] transition-colors [&_svg]:size-[1.2rem]"
+    />
   );
 }
