@@ -3,7 +3,7 @@
 import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
-import { ImageIcon, ZoomIn, ZoomOut } from "lucide-react";
+import { ZoomIn, ZoomOut } from "lucide-react";
 import { Dialog } from "@/components/hairline/dialog";
 import { cn } from "@/lib/utils";
 
@@ -16,20 +16,23 @@ export interface MediaGalleryItem {
 interface MediaLightboxGalleryProps {
   title: string;
   items?: MediaGalleryItem[];
-  emptyHint: string;
+  /** @deprecated Empty galleries are hidden; kept for call-site compatibility. */
+  emptyHint?: string;
   aspect?: "certificate" | "activity";
 }
 
 export function MediaLightboxGallery({
   title,
   items,
-  emptyHint,
   aspect = "activity",
 }: MediaLightboxGalleryProps) {
   const [activeItem, setActiveItem] = useState<MediaGalleryItem | null>(null);
   const [isZoomed, setIsZoomed] = useState(false);
 
   const hasItems = Boolean(items && items.length > 0);
+
+  // No photos yet: hide the whole section instead of showing an empty placeholder.
+  if (!hasItems) return null;
 
   return (
     <section className="space-y-4">
@@ -44,14 +47,8 @@ export function MediaLightboxGallery({
         )}
       </div>
 
-      {!hasItems ? (
-        <div className="flex flex-col items-center justify-center gap-2 rounded-2xl border border-dashed border-[var(--color-border-strong)] bg-[var(--color-bg-subtle)] p-6 text-center">
-          <ImageIcon className="size-5 text-[var(--color-fg-secondary)]" aria-hidden="true" />
-          <p className="text-[13px] text-[var(--color-fg-secondary)] max-w-md leading-relaxed">
-            {emptyHint}
-          </p>
-        </div>
-      ) : (
+      {(
+
         <div
           className={cn(
             "grid gap-4",

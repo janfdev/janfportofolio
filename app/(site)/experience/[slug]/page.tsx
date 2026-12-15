@@ -13,6 +13,7 @@ import { DATA } from "@/lib/data/resume";
 import { SiteSubpageNav } from "@/components/design-engineer/SiteSubpageNav";
 import { Footer } from "@/components/design-engineer/Footer";
 import { MediaLightboxGallery } from "@/components/design-engineer/MediaLightboxGallery";
+import { TechChips } from "@/components/design-engineer/TechChips";
 import { Badge } from "@/components/badge";
 
 interface PageProps {
@@ -161,16 +162,7 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
             <h2 className="text-[13px] font-mono uppercase tracking-wider text-[var(--color-fg-secondary)]">
               Technologies Used
             </h2>
-            <div className="flex flex-wrap gap-2">
-              {item.techStack.map((tech) => (
-                <span
-                  key={tech}
-                  className="px-2.5 py-1 rounded-md border border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-[12px] font-mono text-[var(--color-fg)]"
-                >
-                  {tech}
-                </span>
-              ))}
-            </div>
+            <TechChips items={item.techStack} />
           </section>
         )}
 

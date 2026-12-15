@@ -103,6 +103,21 @@ const TECH_REGISTRY: Record<string, TechIconMeta> = {
     label: "Swagger",
     src: "/assets/icon/swagger.svg",
   },
+  php: {
+    key: "php",
+    label: "PHP",
+    src: "/assets/icon/php.svg",
+  },
+  typescript: {
+    key: "typescript",
+    label: "TypeScript",
+    src: "/assets/icon/typescript.svg",
+  },
+  nestjs: {
+    key: "nestjs",
+    label: "NestJS",
+    src: "/assets/icon/nestjs.svg",
+  },
 };
 
 const TAG_TO_KEY: Record<string, string> = {
@@ -138,6 +153,10 @@ const TAG_TO_KEY: Record<string, string> = {
   "auth.js": "nextauth",
   mongodb: "mongodb",
   supabase: "supabase",
+  php: "php",
+  typescript: "typescript",
+  nestjs: "nestjs",
+  "react.js": "react",
 };
 
 function iconKeyFromPath(iconPath: string): string {
