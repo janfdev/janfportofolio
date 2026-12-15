@@ -10,6 +10,42 @@ import { ContactDock } from "./ContactDock";
 import { ModeToggle } from "@/components/mode-toggle";
 import { Badge } from "@/components/badge";
 import { Dialog } from "@/components/hairline/dialog";
+import { HoverCard } from "@/components/hover-card";
+import { SvglGitHub, SvglLinkedIn, SvglGmail } from "./SvglIcons";
+
+const linkClassName =
+  "font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors";
+
+function ProfileCard({
+  icon,
+  title,
+  subtitle,
+  detail,
+}: {
+  icon: React.ReactNode;
+  title: string;
+  subtitle: string;
+  detail: string;
+}) {
+  return (
+    <div className="flex items-start gap-3">
+      <span className="flex size-10 shrink-0 items-center justify-center rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)]">
+        {icon}
+      </span>
+      <span className="min-w-0">
+        <span className="block truncate text-[14px] font-medium text-[var(--color-fg)]">
+          {title}
+        </span>
+        <span className="block text-[13px] leading-snug text-[var(--color-fg-secondary)]">
+          {subtitle}
+        </span>
+        <span className="mt-1 block text-[12px] text-[var(--color-fg-secondary)]">
+          {detail}
+        </span>
+      </span>
+    </div>
+  );
+}
 
 export function HeaderHero() {
   const [copied, setCopied] = useState(false);
@@ -132,39 +168,75 @@ export function HeaderHero() {
 
         <p>
           Connect with me on{" "}
-          <a
-            href={DATA.contact.social.GitHub.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors"
+          <HoverCard
+            width={300}
+            content={
+              <ProfileCard
+                icon={<SvglGitHub className="size-5 text-[var(--color-fg)]" />}
+                title="@janfdev on GitHub"
+                subtitle="Projects, experiments, and shipping in public."
+                detail="github.com/janfdev"
+              />
+            }
           >
-            GitHub
-          </a>
+            <a
+              href={DATA.contact.social.GitHub.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClassName}
+            >
+              GitHub
+            </a>
+          </HoverCard>
           ,{" "}
-          <a
-            href={DATA.contact.social.LinkedIn.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors"
+          <HoverCard
+            width={300}
+            content={
+              <ProfileCard
+                icon={<SvglLinkedIn className="size-5" />}
+                title={DATA.name}
+                subtitle="Software Engineer & Fullstack Developer · 2x Award Winner (ASTA 2026, Ficpactcup)"
+                detail="linkedin.com/in/rizqinoorfauzan"
+              />
+            }
           >
-            LinkedIn
-          </a>
+            <a
+              href={DATA.contact.social.LinkedIn.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className={linkClassName}
+            >
+              LinkedIn
+            </a>
+          </HoverCard>
           , or reach me directly via{" "}
-          <button
-            type="button"
-            onClick={copyEmail}
-            className="group relative inline-flex items-center gap-1 font-medium underline decoration-[var(--color-border-strong)] underline-offset-[3px] hover:decoration-[var(--color-fg)] transition-colors cursor-pointer"
-            title="Click or press C to copy email address"
+          <HoverCard
+            width={300}
+            content={
+              <ProfileCard
+                icon={<SvglGmail className="size-5" />}
+                title={DATA.contact.email}
+                subtitle="Fastest way to reach me. I usually reply within 24 business hours."
+                detail="Click the word email to copy the address"
+              />
+            }
           >
-            <span>email</span>
-            <span className="inline-block transition-transform duration-150">
-              {copied ? (
-                <Check className="size-3.5 text-[var(--color-success-text)]" />
-              ) : (
-                <Copy className="size-3.5 text-[var(--color-fg-secondary)] group-hover:text-[var(--color-fg)]" />
-              )}
-            </span>
-          </button>
+            <button
+              type="button"
+              onClick={copyEmail}
+              className={`group relative inline-flex items-center gap-1 cursor-pointer ${linkClassName}`}
+              title="Click to copy email address"
+            >
+              <span>email</span>
+              <span className="inline-block transition-transform duration-150">
+                {copied ? (
+                  <Check className="size-3.5 text-[var(--color-success-text)]" />
+                ) : (
+                  <Copy className="size-3.5 text-[var(--color-fg-secondary)] group-hover:text-[var(--color-fg)]" />
+                )}
+              </span>
+            </button>
+          </HoverCard>
           .
         </p>
       </div>
