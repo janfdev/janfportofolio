@@ -1,5 +1,6 @@
 /**
- * Data sertifikat & penghargaan.
+ * Data sertifikat & penghargaan asli (terverifikasi dari profil LinkedIn
+ * dan keterangan pemilik, 15 Des 2026). Entri dummy lama sudah dihapus.
  * Untuk menambahkan foto sertifikat dan foto kegiatan asli:
  * 1. Simpan gambar (.png / .jpg / .webp) ke `public/certificates/` atau `public/activities/`.
  * 2. Isi `certificateImage: "/certificates/nama-file.png"` dan/atau `activityImages: [{ src: "/activities/foto.jpg", caption: "..." }]`.
@@ -14,6 +15,7 @@ export interface CertificateItem {
   slug: string;
   title: string;
   issuer: string;
+  /** Tahun terbit; kosongkan bila belum terkonfirmasi — jangan dikarang. */
   year: string;
   category: "Award" | "Certificate";
   credentialId?: string;
@@ -28,119 +30,55 @@ export interface CertificateItem {
 
 export const CERTIFICATES_DATA: CertificateItem[] = [
   {
-    id: "cert-asta-2026",
+    id: "award-asta-2026",
     slug: "asta-2026-ekraf",
     title: "3rd Place Winner - ASTA 2026",
     issuer: "EKRAF / Kementerian Ekonomi Kreatif",
     year: "2026",
     category: "Award",
     summary:
-      "3rd place at ASTA 2026 (EKRAF) with RERASA, a startup product built and presented with the team.",
+      "3rd place at ASTA 2026 (EKRAF) with RERASA, a B2B food-rescue platform for hotels, restaurants, and cafés.",
     details:
-      "Awarded 3rd place at ASTA 2026, organized by EKRAF (Kementerian Ekonomi Kreatif), for RERASA. Also a 2nd Place winner at the Ficpactcup Web Development Competition with SmartSeum.",
+      "Awarded 3rd place at ASTA 2026, a national startup competition organized by EKRAF (Kementerian Ekonomi Kreatif), for RERASA — a B2B food-rescue platform built and presented with the team.",
     highlights: [
       "Built and presented the RERASA product to the judging panel",
-      "2nd Place - Ficpactcup Web Development Competition (SmartSeum)",
+      "National startup competition under EKRAF",
     ],
     skills: ["Product Development", "Web Development", "Pitching"],
   },
   {
-    id: "cert-1",
-    slug: "national-web-innovation-hackathon",
-    title: "1st Place Winner - National Web Innovation Hackathon",
-    issuer: "TechFest / Indonesian Developer Community",
-    year: "2024",
+    id: "award-ficpactcup",
+    slug: "ficpactcup-web-development",
+    title: "2nd Place Winner - Ficpactcup Web Development Competition",
+    issuer: "Ficpactcup",
+    year: "",
     category: "Award",
-    credentialId: "AWARD-HCK-2024-01",
-    url: "https://github.com/janfdev",
+    url: "https://smartseum.vercel.app/",
     summary:
-      "1st place for real-time web architecture with AI retrieval and resilient database design.",
+      "2nd place at the Ficpactcup Web Development Competition with SmartSeum, a 3D smart museum platform.",
     details:
-      "Awarded 1st place for architecting high-performance real-time web solutions with autonomous AI retrieval and resilient PostgreSQL database design under rapid hackathon delivery constraints.",
+      "Awarded 2nd place at the Ficpactcup Web Development Competition for SmartSeum, a smart museum platform with high-fidelity 3D artifact models, in-browser WebAR, QR scanning, and interactive audio guides.",
     highlights: [
-      "Architected end-to-end Next.js frontend and type-safe backend pipeline",
-      "Integrated streaming AI context retrieval with strict schema validation",
-      "Presented live system architecture and working prototype to judging panel",
+      "3D artifact models explorable directly in the browser",
+      "WebAR experience without installing an app, plus QR-triggered audio guides",
     ],
-    skills: ["Next.js", "TypeScript", "PostgreSQL", "AI Retrieval"],
+    skills: ["Web Development", "3D / WebAR", "Frontend"],
   },
   {
-    id: "cert-2",
-    slug: "dicoding-fullstack-web-developer",
-    title: "Certified Fullstack Web Developer",
-    issuer: "Dicoding Indonesia",
+    id: "cert-bnsp-junior-web-developer",
+    slug: "bnsp-junior-web-developer",
+    title: "Junior Web Developer",
+    issuer: "Badan Nasional Sertifikasi Profesi (BNSP)",
     year: "2024",
     category: "Certificate",
-    credentialId: "DCD-FSW-98214",
-    url: "https://www.dicoding.com/",
     summary:
-      "Fullstack certification covering modern frontend, RESTful APIs, databases, and deployment.",
+      "National competency certification as a Junior Web Developer, earned through the VSGA Digital Talent Scholarship assessment.",
     details:
-      "Comprehensive certification covering modern frontend architecture, RESTful API engineering, SQL/NoSQL database modeling, automated testing, and cloud deployment.",
+      "BNSP national competency certification earned through the Vocational School Graduate Academy (VSGA), part of the Digital Talent Scholarship program. The training focused on building websites with PHP; for the final competency assessment, built a PHP tourism website and presented it to a certified assessor.",
     highlights: [
-      "Built modular RESTful services with input validation and auth boundaries",
-      "Designed relational and document database schemas with migration workflows",
-      "Passed final capstone code review and production readiness audit",
+      "Final assessment: PHP tourism website presented to a certified assessor",
+      "VSGA / Digital Talent Scholarship, Jun–Sep 2024",
     ],
-    skills: ["React", "Node.js", "REST API", "SQL", "Deployment"],
-  },
-  {
-    id: "cert-3",
-    slug: "cloud-infrastructure-backend",
-    title: "Cloud Infrastructure & Backend Specialization",
-    issuer: "Google Cloud Skills / Dicoding",
-    year: "2024",
-    category: "Certificate",
-    credentialId: "GCP-BE-44129",
-    url: "https://cloud.google.com/",
-    summary:
-      "Specialization in containerized microservices, database indexing, and API gateways.",
-    details:
-      "Specialization in architecting containerized microservices, serverless compute workflows, relational database indexing, and low-latency API gateways.",
-    highlights: [
-      "Configured containerized runtime environments and health checks",
-      "Applied database indexing and query optimization for backend endpoints",
-      "Implemented rate limiting, CORS policies, and security headers",
-    ],
-    skills: ["Docker", "Cloud Architecture", "PostgreSQL", "API Gateway"],
-  },
-  {
-    id: "cert-4",
-    slug: "ai-engineer-llm-orchestration",
-    title: "AI Engineer: Prompting & LLM Agent Orchestration",
-    issuer: "Digital Hero Academy",
-    year: "2024",
-    category: "Certificate",
-    credentialId: "DHA-AI-7721",
-    url: "https://digitalhero.id",
-    summary:
-      "Integrating LLM APIs, tool calling, speech-to-text workflows, and multi-agent pipelines.",
-    details:
-      "Advanced certification in integrating LLM APIs, structured function calling, speech-to-text pipelines, and multi-agent engineering workflows.",
-    highlights: [
-      "Implemented game prompting and speech-to-text API integrations",
-      "Built deterministic tool-calling guardrails and structured JSON outputs",
-      "Evaluated latency and fallback routing across multiple model providers",
-    ],
-    skills: ["LLM APIs", "Prompt Engineering", "Speech-to-Text", "AI Agents"],
-  },
-  {
-    id: "cert-5",
-    slug: "outstanding-informatics-researcher",
-    title: "Outstanding Undergraduate Informatics Researcher",
-    issuer: "Universitas Muhammadiyah Cirebon",
-    year: "2023",
-    category: "Award",
-    credentialId: "UMC-AWD-2023",
-    summary:
-      "Recognized for engineering contributions to the University Library operational system.",
-    details:
-      "Recognized for research and development contributions toward modernizing the University Library operational workflows and transaction management platform.",
-    highlights: [
-      "Digitized daily library catalog management and circulation workflows",
-      "Built maintainable fullstack modules tested directly in campus operations",
-      "Collaborated with university stakeholders on usability and reliability",
-    ],
-    skills: ["Fullstack Development", "System Design", "Database Modeling"],
+    skills: ["PHP", "Web Development"],
   },
 ];

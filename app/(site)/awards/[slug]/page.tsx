@@ -39,7 +39,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   }
 
   return {
-    title: `${item.title} (${item.year})`,
+    title: item.year ? `${item.title} (${item.year})` : item.title,
     description: item.summary,
     openGraph: {
       title: `${item.title} | ${DATA.name}`,
@@ -72,7 +72,9 @@ export default async function AwardDetailPage({ params }: PageProps) {
     ? [
         {
           src: item.certificateImage,
-          caption: `${item.title} (${item.issuer}, ${item.year})`,
+          caption: item.year
+            ? `${item.title} (${item.issuer}, ${item.year})`
+            : `${item.title} (${item.issuer})`,
           alt: `Certificate image for ${item.title}`,
         },
       ]
