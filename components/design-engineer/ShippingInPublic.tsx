@@ -193,15 +193,12 @@ export function ShippingInPublic() {
             {weeks.map((week, wIdx) => (
               <div key={wIdx} className="flex flex-col gap-[3px]">
                 {week.days.map((day, dIdx) => (
-                  <button
+                  <span
                     key={dIdx}
-                    type="button"
-                    aria-label={`${day.countLabel} ${day.dateLabel}`}
+                    aria-hidden="true"
                     onMouseEnter={(e) => showTooltipForTarget(e.currentTarget, day)}
-                    onFocus={(e) => showTooltipForTarget(e.currentTarget, day)}
-                    onBlur={() => setHoveredDay(null)}
                     className={cn(
-                      "size-3 rounded-[3px] transition-colors cursor-pointer hover:ring-1 hover:ring-[var(--color-fg)]/40 focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--color-focus)]",
+                      "size-3 rounded-[3px] transition-colors hover:ring-1 hover:ring-[var(--color-fg)]/40",
                       getLevelClass(day.level)
                     )}
                   />
@@ -213,7 +210,7 @@ export function ShippingInPublic() {
             {hoveredDay && (
               <div
                 role="tooltip"
-                className="pointer-events-none absolute z-20 flex h-7 items-center gap-1.5 rounded-lg bg-[var(--color-bg-inverse)] px-2.5 text-[12px] whitespace-nowrap text-[var(--color-fg-inverse)] shadow-lg transition-all duration-75"
+                className="pointer-events-none absolute z-20 flex h-7 items-center gap-1.5 rounded-lg bg-[var(--color-bg-inverse)] px-2.5 text-[12px] whitespace-nowrap text-[var(--color-fg-inverse)] shadow-lg transition-[opacity,transform] duration-75"
                 style={{
                   left: `${hoveredDay.x}px`,
                   top: `${Math.max(0, hoveredDay.y - 34)}px`,

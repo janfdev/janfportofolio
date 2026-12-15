@@ -78,6 +78,14 @@ export function BrandPreloader({
         prevOverflowRef.current = document.body.style.overflow;
       }
       document.body.style.overflow = "hidden";
+      // Keep keyboard focus out of the page behind the overlay.
+      document
+        .querySelectorAll("main, nav, aside")
+        .forEach((el) => el.setAttribute("inert", ""));
+    } else {
+      document
+        .querySelectorAll("main, nav, aside")
+        .forEach((el) => el.removeAttribute("inert"));
     }
 
     return () => {

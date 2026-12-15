@@ -10,7 +10,7 @@ import { SvglGitHub, SvglLinkedIn, SvglGmail } from "@/components/design-enginee
 import { toast } from "@/components/toast-stack";
 
 const inputClassName =
-  "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3.5 py-2.5 text-[14px] text-[var(--color-fg)] placeholder:text-[var(--color-fg-secondary)]/70 outline-none transition-colors focus:border-[var(--color-border-strong)] focus:bg-[var(--color-bg)]";
+  "w-full rounded-xl border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-3.5 py-2.5 text-base sm:text-sm text-[var(--color-fg)] placeholder:text-[var(--color-fg-secondary)] outline-none transition-colors focus:border-[var(--color-border-strong)] focus:bg-[var(--color-bg)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]";
 
 const labelClassName =
   "font-mono text-[11px] font-medium uppercase tracking-wider text-[var(--color-fg-secondary)]";
@@ -192,6 +192,7 @@ export default function ContactPage() {
           <form onSubmit={handleSubmit} className="space-y-5" noValidate>
             {errorMessage && (
               <p
+                id="contact-form-error"
                 role="alert"
                 className="rounded-xl border border-destructive/25 bg-destructive/10 px-4 py-3 text-[13px] font-medium text-destructive"
               >
@@ -206,6 +207,8 @@ export default function ContactPage() {
                 </label>
                 <input
                   id="contact-name"
+                  aria-invalid={Boolean(errorMessage)}
+                  aria-describedby={errorMessage ? "contact-form-error" : undefined}
                   type="text"
                   required
                   autoComplete="name"
@@ -221,6 +224,8 @@ export default function ContactPage() {
                 </label>
                 <input
                   id="contact-email"
+                  aria-invalid={Boolean(errorMessage)}
+                  aria-describedby={errorMessage ? "contact-form-error" : undefined}
                   type="email"
                   required
                   autoComplete="email"
@@ -252,6 +257,8 @@ export default function ContactPage() {
               </label>
               <textarea
                 id="contact-message"
+                  aria-invalid={Boolean(errorMessage)}
+                  aria-describedby={errorMessage ? "contact-form-error" : undefined}
                 required
                 rows={6}
                 placeholder="Write your project scope, inquiry, or question here…"

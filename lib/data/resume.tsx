@@ -180,7 +180,7 @@ Implemented REST API integration to handle dynamic data rendering and user inter
       description: "Interactive 3D Museum & Heritage Exploration Platform with Real-time AI Assistant",
       category: "Fullstack" as const,
       role: "Lead Fullstack & AI Engineer",
-      year: "2024",
+      year: "2026",
       problem: "Museum visitors and students struggle to engage with static artifacts without interactive historical context or personalized guides.",
       solution: "Engineered an immersive web platform combining 3D interactive exhibit viewers, QR code point-of-interest scanning, and Google Gemini AI conversational retrieval.",
       architectureHighlights: [

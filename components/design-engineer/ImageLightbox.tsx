@@ -59,7 +59,7 @@ export function ImageLightbox({
         <button
           type="button"
           onClick={() => setIsOpen(true)}
-          className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-[12px] font-medium text-white shadow-md backdrop-blur-sm transition-transform hover:scale-105 active:scale-95 cursor-pointer"
+          className="absolute right-3.5 bottom-3.5 inline-flex items-center gap-1.5 rounded-full bg-black/75 px-3 py-1.5 text-[12px] font-medium text-white shadow-md backdrop-blur-sm transition-transform hover:scale-105 active:scale-[0.96] cursor-pointer"
         >
           <ZoomIn className="size-3.5" />
           <span>View full size</span>
@@ -77,7 +77,7 @@ export function ImageLightbox({
         <div
           role="dialog"
           aria-modal="true"
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 transition-all duration-200"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 backdrop-blur-md p-4 transition-[opacity,transform] duration-200"
           onClick={() => {
             setIsOpen(false);
             setIsZoomed(false);

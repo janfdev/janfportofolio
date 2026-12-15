@@ -31,7 +31,7 @@ export default function WorkPage() {
         <div className="pt-2">
           <Link
             href="/contact"
-            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--color-fg)] text-[var(--color-fg-inverse)] font-medium text-xs sm:text-sm transition-all hover:opacity-90 active:scale-95"
+            className="inline-flex items-center gap-2 px-5 py-2.5 rounded-full bg-[var(--color-fg)] text-[var(--color-fg-inverse)] font-medium text-xs sm:text-sm transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.96]"
           >
             <span>Start a Conversation</span>
             <ArrowRight className="size-4" />

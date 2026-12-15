@@ -3,7 +3,6 @@
 import * as React from "react";
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import { Check } from "lucide-react";
 import { DATA } from "@/lib/data/resume";
 import { SvglGitHub, SvglLinkedIn, SvglGmail } from "./SvglIcons";
 import { IconoirCopy } from "./IconoirIcons";
@@ -11,7 +10,6 @@ import { toast } from "@/components/toast-stack";
 
 export function Footer() {
   const [time, setTime] = useState("");
-  const [copied, setCopied] = useState(false);
 
   // Live WIB (UTC+7) clock
   useEffect(() => {
@@ -35,18 +33,19 @@ export function Footer() {
   const copyEmail = () => {
     navigator.clipboard.writeText(DATA.contact.email);
     toast.success("Email copied", { description: DATA.contact.email });
-    setCopied(true);
-    setTimeout(() => setCopied(false), 2000);
   };
 
-  // Global hotkey 'c' to copy email
+  // Alt+C copies the email (modified shortcut, WCAG 2.1.4)
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (
         e.target instanceof HTMLInputElement ||
         e.target instanceof HTMLTextAreaElement ||
+        e.target instanceof HTMLSelectElement ||
+        (e.target instanceof HTMLElement && e.target.isContentEditable) ||
         e.metaKey ||
-        e.ctrlKey
+        e.ctrlKey ||
+        !e.altKey
       ) {
         return;
       }
@@ -62,18 +61,6 @@ export function Footer() {
 
   return (
     <footer className="pt-10 pb-24 border-t border-[var(--color-border)] mt-10">
-      {/* Toast popup when C is pressed */}
-      {copied && (
-        <aside
-          role="status"
-          aria-live="polite"
-          className="fixed bottom-6 right-6 z-50 flex items-center gap-2 rounded-full bg-[var(--color-fg)] px-4 py-2 text-[13px] font-medium text-[var(--color-fg-inverse)] shadow-lg animate-in fade-in slide-in-from-bottom-2 duration-200"
-        >
-          <Check className="size-4 text-[var(--color-fg-inverse)]" aria-hidden="true" />
-          <span>Email copied: {DATA.contact.email}</span>
-        </aside>
-      )}
-
       <div className="flex flex-col gap-5 text-[14px]">
         {/* Navigation & Official svgl.app Social Row */}
         <div className="flex flex-wrap items-center justify-between gap-x-4 gap-y-2">

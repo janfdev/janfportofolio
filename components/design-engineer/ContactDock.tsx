@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { useState, useEffect } from "react";
+import { useState, useEffect, useId, useRef } from "react";
 import {
   Mail,
   Send,
@@ -41,6 +41,49 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
   const [honeypot, setHoneypot] = useState("");
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">("idle");
   const [errors, setErrors] = useState<{ name?: string; email?: string; message?: string }>({});
+  const uid = useId().replace(/:/g, "");
+  const triggerRef = useRef<HTMLButtonElement>(null);
+  const panelRef = useRef<HTMLDivElement>(null);
+
+  const closePanel = () => {
+    setIsOpen(false);
+    setStep("intro");
+    triggerRef.current?.focus();
+  };
+
+  // Escape closes; Tab stays inside the panel while it is open.
+  useEffect(() => {
+    if (!isOpen) return;
+    panelRef.current
+      ?.querySelector<HTMLElement>("button, a[href], input, textarea")
+      ?.focus();
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closePanel();
+        return;
+      }
+      if (e.key !== "Tab" || !panelRef.current) return;
+      const focusables = Array.from(
+        panelRef.current.querySelectorAll<HTMLElement>(
+          "button:not([disabled]), a[href], input:not([type='hidden']), textarea"
+        )
+      ).filter((el) => el.offsetParent !== null);
+      if (focusables.length === 0) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    document.addEventListener("keydown", onKeyDown);
+    return () => document.removeEventListener("keydown", onKeyDown);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [isOpen, step]);
 
   const validate = () => {
     const errs: { name?: string; email?: string; message?: string } = {};
@@ -60,10 +103,10 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
     if (honeypot) return; // bot detection
     if (!validate()) return;
 
-    setStatus("sending");
-    setTimeout(() => {
-      setStatus("success");
-    }, 800);
+    const subject = `Inquiry from ${name.trim()}`;
+    const body = `${message.trim()}\n\n— ${name.trim()} (${email.trim()})`;
+    window.location.href = `mailto:${DATA.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setStatus("success");
   };
 
   const handleReset = () => {
@@ -84,10 +127,11 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
     >
       {/* Trigger Button: Avatar in floating dock, 44px icon button in mobile header */}
       <button
+        ref={triggerRef}
         type="button"
         onClick={() => {
-          setIsOpen(!isOpen);
-          if (isOpen) setStep("intro");
+          if (isOpen) closePanel();
+          else setIsOpen(true);
         }}
         aria-label={`Contact ${DATA.name.split(" ")[0]}`}
         aria-expanded={isOpen}
@@ -120,8 +164,9 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
       {/* Contact Card Modal / Popover */}
       {isOpen && (
         <div
+          ref={panelRef}
           className={cn(
-            "absolute z-50 rounded-[22px] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-dialog)] border border-[var(--color-border)] transition-all duration-200",
+            "absolute z-50 rounded-[22px] bg-[var(--color-bg)] p-4 shadow-[var(--shadow-dialog)] border border-[var(--color-border)] transition-[opacity,transform] duration-200",
             placement === "dock"
               ? "bottom-[56px] left-0 w-[320px]"
               : align === "end"
@@ -129,6 +174,7 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
               : "top-[52px] left-0 w-[min(320px,calc(100vw-40px))]"
           )}
           role="dialog"
+          aria-modal="true"
           aria-label={`Contact ${DATA.name.split(" ")[0]}`}
         >
           {step === "intro" ? (
@@ -285,10 +331,10 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
                     <Check className="size-5" />
                   </span>
                   <p className="text-[16px] font-medium text-[var(--color-fg)]">
-                    Message sent successfully
+                    Your email app should open
                   </p>
                   <p className="text-[13px] text-[var(--color-fg-secondary)]">
-                    Thank you! I will get back to you shortly.
+                    The message is prefilled there — just press send. I usually reply within 24 business hours.
                   </p>
                   <button
                     type="button"
@@ -301,54 +347,57 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
               ) : (
                 <form onSubmit={handleSubmit} className="flex flex-col gap-3" noValidate>
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="contact-name" className="text-[13px] text-[var(--color-fg-secondary)]">
+                    <label htmlFor={`contact-${uid}-name`} className="text-[13px] text-[var(--color-fg-secondary)]">
                       Name
                     </label>
                     <Input
-                      id="contact-name"
+                      id={`contact-${uid}-name`}
                       name="name"
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="Your name"
                       aria-invalid={Boolean(errors.name)}
+                      aria-describedby={errors.name ? `contact-${uid}-name-error` : undefined}
                     />
                     {errors.name && (
-                      <span className="text-[12px] text-[#b42318]">{errors.name}</span>
+                      <span id={`contact-${uid}-name-error`} className="text-[12px] text-[var(--color-danger)]">{errors.name}</span>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="contact-email" className="text-[13px] text-[var(--color-fg-secondary)]">
+                    <label htmlFor={`contact-${uid}-email`} className="text-[13px] text-[var(--color-fg-secondary)]">
                       Email
                     </label>
                     <Input
-                      id="contact-email"
+                      id={`contact-${uid}-email`}
                       name="email"
                       type="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="you@example.com"
                       aria-invalid={Boolean(errors.email)}
+                      aria-describedby={errors.email ? `contact-${uid}-email-error` : undefined}
                     />
                     {errors.email && (
-                      <span className="text-[12px] text-[#b42318]">{errors.email}</span>
+                      <span id={`contact-${uid}-email-error`} className="text-[12px] text-[var(--color-danger)]">{errors.email}</span>
                     )}
                   </div>
 
                   <div className="flex flex-col gap-1">
-                    <label htmlFor="contact-message" className="text-[13px] text-[var(--color-fg-secondary)]">
+                    <label htmlFor={`contact-${uid}-message`} className="text-[13px] text-[var(--color-fg-secondary)]">
                       Message
                     </label>
                     <Textarea
-                      id="contact-message"
+                      id={`contact-${uid}-message`}
                       name="message"
                       value={message}
                       onChange={(e) => setMessage(e.target.value)}
                       placeholder="What are you working on?"
                       aria-invalid={Boolean(errors.message)}
+                      aria-describedby={errors.message ? `contact-${uid}-message-error` : undefined}
                     />
                     {errors.message && (
-                      <span className="text-[12px] text-[#b42318]">{errors.message}</span>
+                      <span id={`contact-${uid}-message-error`} className="text-[12px] text-[var(--color-danger)]">{errors.message}</span>
                     )}
                   </div>
 

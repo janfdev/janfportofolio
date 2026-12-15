@@ -14,10 +14,10 @@ import {
 
 /** Iconoir dock icons with a muted jewel-tone tint per destination. */
 const NAV_ITEMS: { href: string; label: string; Icon: typeof IconoirHome; color: string }[] = [
-  { href: "/", label: "Home", Icon: IconoirHome, color: "#0ea5e9" },
-  { href: "/work", label: "Work", Icon: IconoirSuitcase, color: "#8b5cf6" },
-  { href: "/about", label: "About", Icon: IconoirUser, color: "#10b981" },
-  { href: "/contact", label: "Contact", Icon: IconoirMail, color: "#f59e0b" },
+  { href: "/", label: "Home", Icon: IconoirHome, color: "#0284c7" },
+  { href: "/work", label: "Work", Icon: IconoirSuitcase, color: "#7c3aed" },
+  { href: "/about", label: "About", Icon: IconoirUser, color: "#059669" },
+  { href: "/contact", label: "Contact", Icon: IconoirMail, color: "#d97706" },
 ];
 
 export default function Navbar() {
@@ -43,7 +43,7 @@ export default function Navbar() {
     ...NAV_ITEMS.map((item) => ({
       id: item.href,
       label: item.label,
-      icon: <item.Icon style={{ color: item.color }} />,
+      icon: <item.Icon className="dark:brightness-150" style={{ color: item.color }} />,
     })),
     {
       id: "github",
@@ -70,7 +70,7 @@ export default function Navbar() {
   return (
     <nav
       aria-label="Primary dock"
-      className="fixed inset-x-0 bottom-3 z-40 flex justify-center pointer-events-none px-3"
+      className="fixed inset-x-0 bottom-[max(0.75rem,env(safe-area-inset-bottom))] z-40 flex justify-center pointer-events-none px-3"
     >
       <MagnifyingDock
         items={items}

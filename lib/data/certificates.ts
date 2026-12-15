@@ -50,11 +50,11 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
     activityImages: [
       {
         src: "/activities/asta-2026-para-juara.jpg",
-        caption: "Foto bareng para juara ASTA 2026 di Grage Mall Cirebon",
+        caption: "ASTA 2026 winners group photo at Grage Mall Cirebon",
       },
       {
         src: "/activities/asta-2026-panggung.jpg",
-        caption: "Foto bareng di panggung IDE.IND bersama Kementerian Ekonomi Kreatif (EKRAF)",
+        caption: "On stage at IDE.IND with the Ministry of Creative Economy (EKRAF)",
       },
     ],
   },
@@ -81,7 +81,7 @@ export const CERTIFICATES_DATA: CertificateItem[] = [
       {
         src: "/certificates/ficpactcup-tim-bebas-jan.jpg",
         caption:
-          "Sertifikat Pemenang Juara 2 Web Development (Mahasiswa) — Tim Bebas Jan, Ficpactcup FILKOM Soegijapranata University",
+          "2nd Place Web Development certificate (Student category) — Tim Bebas Jan, Ficpactcup, FILKOM Soegijapranata University",
       },
     ],
   },

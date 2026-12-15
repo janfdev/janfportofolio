@@ -166,9 +166,9 @@ export default async function ExperienceDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        {/* Foto Kegiatan */}
+        {/* Activity photos */}
         <MediaLightboxGallery
-          title="Foto Kegiatan"
+          title="Activity photos"
           aspect="activity"
           items={item.activityImages}
           emptyHint={`Belum ada foto kegiatan di ${item.company}. Simpan foto ke public/activities/ lalu tambahkan ke activityImages pada entry "${item.slug}" di lib/data/resume.tsx.`}

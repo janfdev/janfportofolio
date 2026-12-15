@@ -197,17 +197,17 @@ export default async function AwardDetailPage({ params }: PageProps) {
           </section>
         )}
 
-        {/* Foto Sertifikat */}
+        {/* Certificate photos */}
         <MediaLightboxGallery
-          title="Foto Sertifikat"
+          title="Certificate photos"
           aspect="certificate"
           items={certificatePhotos}
           emptyHint={`Belum ada foto sertifikat untuk "${item.title}". Simpan file gambar ke public/certificates/ lalu isi properti certificateImage di lib/data/certificates.ts.`}
         />
 
-        {/* Foto Kegiatan */}
+        {/* Activity photos */}
         <MediaLightboxGallery
-          title="Foto Kegiatan"
+          title="Activity photos"
           aspect="activity"
           items={item.activityImages}
           emptyHint="Belum ada foto dokumentasi kegiatan. Simpan file foto ke public/activities/ lalu tambahkan ke activityImages di lib/data/certificates.ts."

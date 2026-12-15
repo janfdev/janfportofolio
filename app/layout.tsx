@@ -56,7 +56,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: `${DATA.name} | Software Engineer & Fullstack Developer`,
     description:
-      "Software Engineer & Fullstack Developer di Raxza Global Technology. Lihat case study Smartseum, Library UMC, dan GWS CareFlow, plus penghargaan ASTA 2026 (EKRAF) dan Ficpactcup.",
+      "Software Engineer & Fullstack Developer di Raxza Global Technology. Lihat case study SmartSeum dan Library UMC, plus penghargaan ASTA 2026 (EKRAF) dan Ficpactcup.",
     url: DATA.url,
     siteName: `${DATA.name} Portfolio`,
     locale: "id_ID",
@@ -118,7 +118,7 @@ export default function RootLayout({
           fontMono.variable
         )}
       >
-        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false}>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem={false} disableTransitionOnChange>
           <TooltipProvider delayDuration={0}>
             <SmoothCursor />
             {children}
