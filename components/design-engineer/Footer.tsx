@@ -145,8 +145,6 @@ export function Footer() {
 
           <div className="flex flex-wrap items-center gap-x-2 gap-y-1">
             {time && <span className="whitespace-nowrap">{time} WIB</span>}
-            <span className="hidden sm:inline" aria-hidden="true">·</span>
-            <span className="hidden sm:inline whitespace-nowrap">Press C to copy email</span>
           </div>
         </div>
       </div>

@@ -73,7 +73,7 @@ Currently, I’m exploring **deployment** and **containerization** to strengthen
       badges: [],
       location: "Indonesia",
       title: "Fullstack Developer",
-      logoUrl: "/icon-512.png",
+      logoUrl: "/logo_raxza.jpg",
       start: "Apr 2026",
       end: "Present",
       summary: "Building a large-scale enterprise operations and analytics platform with Next.js, NestJS, and PostgreSQL.",
