@@ -6,6 +6,7 @@ import Link from "next/link";
 import { Check } from "lucide-react";
 import { DATA } from "@/lib/data/resume";
 import { SvglGitHub, SvglLinkedIn, SvglGmail } from "./SvglIcons";
+import { IconoirCopy } from "./IconoirIcons";
 
 export function Footer() {
   const [time, setTime] = useState("");
@@ -130,9 +131,9 @@ export function Footer() {
             >
               <SvglGmail className="size-4 shrink-0" />
               <span>Email</span>
-              <kbd className="hidden sm:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-[var(--color-bg-subtle)] border border-[var(--color-border)] rounded text-[var(--color-fg-secondary)]">
-                C
-              </kbd>
+              <IconoirCopy
+                className="size-3.5 shrink-0 text-[var(--color-fg-secondary)]"
+              />
             </button>
           </div>
         </div>
