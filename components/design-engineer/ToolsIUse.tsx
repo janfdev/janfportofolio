@@ -8,6 +8,9 @@ interface ToolItem {
   name: string;
   icon: string;
   role: string;
+  /** Monochrome icons: "light" = white artwork inverted in light mode,
+      "dark" = black artwork inverted in dark mode. */
+  invert?: "light" | "dark";
 }
 
 const TOOLS: ToolItem[] = [
@@ -17,11 +20,11 @@ const TOOLS: ToolItem[] = [
   { name: "Tailwind CSS", icon: "/icons/tailwindcss.svg", role: "Design tokens & responsive styling" },
   { name: "NestJS", icon: "/icons/nestjs.svg", role: "Modular backend services & APIs" },
   { name: "Node.js", icon: "/icons/nodejs.svg", role: "Server runtime & REST gateways" },
-  { name: "Bun", icon: "/icons/bun.svg", role: "Fast JS/TS runtime & package manager" },
+  { name: "Bun", icon: "/icons/bun.svg", role: "Fast JS/TS runtime & package manager", invert: "dark" },
   { name: "PostgreSQL", icon: "/icons/postgresql.svg", role: "Relational modeling & indexing" },
-  { name: "Drizzle ORM", icon: "/icons/drizzle.svg", role: "Type-safe SQL schema & migrations" },
-  { name: "Prisma", icon: "/icons/prisma.svg", role: "Database client & schema workflow" },
-  { name: "Express.js", icon: "/assets/icon/expressjs_dark.svg", role: "REST APIs & middleware pipelines" },
+  { name: "Drizzle ORM", icon: "/icons/drizzle.svg", role: "Type-safe SQL schema & migrations", invert: "dark" },
+  { name: "Prisma", icon: "/icons/prisma.svg", role: "Database client & schema workflow", invert: "dark" },
+  { name: "Express.js", icon: "/assets/icon/expressjs_dark.svg", role: "REST APIs & middleware pipelines", invert: "light" },
   { name: "Hono", icon: "/icons/hono.svg", role: "Lightweight APIs on Bun" },
   { name: "MongoDB", icon: "/assets/icon/mongodb.svg", role: "Document storage for MERN apps" },
   { name: "Supabase", icon: "/assets/icon/supabase.svg", role: "Hosted Postgres & auth" },
@@ -31,15 +34,15 @@ const TOOLS: ToolItem[] = [
   { name: "Groq", icon: "/assets/icon/groq.svg", role: "Fast LLM inference (LPU)" },
   { name: "Better Auth", icon: "/assets/icon/better-auth.svg", role: "Session auth & RBAC" },
   { name: "Auth.js", icon: "/assets/icon/authjs.svg", role: "NextAuth session management" },
-  { name: "shadcn/ui", icon: "/assets/icon/shadcn-ui.svg", role: "Composable UI primitives" },
+  { name: "shadcn/ui", icon: "/assets/icon/shadcn-ui.svg", role: "Composable UI primitives", invert: "light" },
   { name: "PHP", icon: "/assets/icon/php.svg", role: "BNSP-certified web development" },
   { name: "Git", icon: "/icons/git.svg", role: "Version control & branching" },
-  { name: "GitHub", icon: "/icons/github.svg", role: "Code hosting, PRs & Actions" },
-  { name: "Vercel", icon: "/icons/vercel.svg", role: "Frontend deploys & previews" },
+  { name: "GitHub", icon: "/icons/github.svg", role: "Code hosting, PRs & Actions", invert: "dark" },
+  { name: "Vercel", icon: "/icons/vercel.svg", role: "Frontend deploys & previews", invert: "dark" },
   { name: "Docker", icon: "/icons/docker.svg", role: "Containerized production deploys" },
   { name: "Claude Code", icon: "/icons/claudecode.svg", role: "Autonomous coding agent workflows" },
   { name: "Antigravity", icon: "/icons/antigravity.svg", role: "Multi-agent engineering workbench" },
-  { name: "Hermes Agent", icon: "/icons/hermes.svg", role: "AI agent orchestration & routing" },
+  { name: "Hermes Agent", icon: "/icons/hermes.svg", role: "AI agent orchestration & routing", invert: "dark" },
 ];
 
 export function ToolsIUse() {
@@ -80,13 +83,19 @@ export function ToolsIUse() {
                     : "border-[var(--color-border)] bg-[var(--color-bg-subtle)] text-[var(--color-fg-secondary)] hover:text-[var(--color-fg)] hover:border-[var(--color-border-strong)]"
                 }`}
               >
-                <span className="relative size-4 shrink-0 overflow-hidden rounded-[4px] bg-white/90 p-0.5 flex items-center justify-center">
+                <span className="relative size-4 shrink-0 overflow-hidden rounded-[4px] flex items-center justify-center">
                   <Image
                     src={tool.icon}
                     alt=""
                     width={14}
                     height={14}
-                    className="size-full object-contain"
+                    className={`size-full object-contain${
+                        tool.invert === "light"
+                          ? " invert dark:invert-0"
+                          : tool.invert === "dark"
+                            ? " dark:invert"
+                            : ""
+                      }`}
                     unoptimized
                   />
                 </span>
