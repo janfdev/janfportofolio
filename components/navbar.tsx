@@ -16,6 +16,23 @@ import {
   SvglGitHub,
   SvglLinkedIn,
 } from "./design-engineer/SvglIcons";
+import {
+  IconoirHome,
+  IconoirSuitcase,
+  IconoirUser,
+  IconoirMail,
+} from "./design-engineer/IconoirIcons";
+
+/** Iconoir dock icons with a muted jewel-tone tint per destination. */
+const DOCK_ICONS: Record<
+  string,
+  { Icon: typeof IconoirHome; color: string }
+> = {
+  "/": { Icon: IconoirHome, color: "#0ea5e9" },
+  "/work": { Icon: IconoirSuitcase, color: "#8b5cf6" },
+  "/about": { Icon: IconoirUser, color: "#10b981" },
+  "/contact": { Icon: IconoirMail, color: "#f59e0b" },
+};
 import { cn } from "../lib/utils";
 
 const dockItemClass =
@@ -51,6 +68,9 @@ export default function Navbar() {
                 : pathname === item.href ||
                   (item.href === "/work" && pathname.startsWith("/projects"));
 
+            const dockIcon = DOCK_ICONS[item.href];
+            const NavIcon = dockIcon?.Icon ?? item.icon;
+
             return (
               <DockIcon key={item.href}>
                 <Tooltip>
@@ -62,14 +82,26 @@ export default function Navbar() {
                       className={cn(
                         dockItemClass,
                         isActive &&
-                          "bg-[var(--color-bg)] text-[var(--color-fg)] shadow-[0_0_0_1px_var(--color-border)]"
+                          "shadow-[0_0_0_1px_var(--color-border)]"
                       )}
+                      style={
+                        isActive && dockIcon
+                          ? { backgroundColor: `${dockIcon.color}1f` }
+                          : undefined
+                      }
                     >
-                      <item.icon className="size-4" aria-hidden="true" />
+                      <NavIcon
+                        className="size-[18px]"
+                        style={dockIcon ? { color: dockIcon.color } : undefined}
+                      />
                       {isActive && (
                         <span
                           aria-hidden="true"
-                          className="absolute bottom-1 size-1 rounded-full bg-[var(--color-accent)]"
+                          className="absolute bottom-1 size-1 rounded-full"
+                          style={{
+                            backgroundColor:
+                              dockIcon?.color ?? "var(--color-accent)",
+                          }}
                         />
                       )}
                     </Link>
