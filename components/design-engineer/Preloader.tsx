@@ -8,7 +8,7 @@ import { AnimatePresence, motion, useReducedMotion } from "motion/react";
 const EASE_OUT = [0.23, 1, 0.32, 1] as const;
 
 /**
- * Full-screen intro preloader following the site's actual favicon (/profiless.png).
+ * Full-screen intro preloader following the site's actual favicon (/profiless.jpg).
  * Reveals the favicon inside a broken-down, animated SVG squircle frame and progress arc.
  */
 export function Preloader() {
@@ -139,7 +139,7 @@ export function Preloader() {
               className="relative size-20 sm:size-22 overflow-hidden rounded-[22px] border border-[var(--color-border)] bg-[var(--color-bg-subtle)] shadow-sm"
             >
               <Image
-                src="/profiless.png"
+                src="/profiless.jpg"
                 alt="Site favicon"
                 fill
                 priority

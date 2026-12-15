@@ -16,7 +16,7 @@ export const DATA = {
 I build **end-to-end web applications**, from crafting responsive user interfaces to developing scalable APIs and handling **database design & migration**.
 
 Currently, I’m exploring **deployment** and **containerization** to strengthen my ability to build production-ready applications.`,
-  avatarUrl: "/profiless.png",
+  avatarUrl: "/profiless.jpg",
   skills: [],
   navbar: [
     {

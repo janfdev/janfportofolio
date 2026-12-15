@@ -100,7 +100,7 @@ export function ContactDock({ placement = "dock", align = "start" }: ContactDock
       >
         {placement === "dock" ? (
           <>
-            <span className="block size-10 rounded-xl bg-[url(/profiless.png)] bg-cover bg-center outline-1 -outline-offset-[0.5px] outline-[var(--color-border)]" />
+            <span className="block size-10 rounded-xl bg-[url(/profiless.jpg)] bg-cover bg-center outline-1 -outline-offset-[0.5px] outline-[var(--color-border)]" />
             <span className="absolute -right-0.5 -bottom-0.5 size-3 rounded-full bg-[var(--color-fg)] ring-2 ring-[var(--color-bg)]" />
           </>
         ) : (
