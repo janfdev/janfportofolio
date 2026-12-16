@@ -33,9 +33,11 @@ export interface HoverCardProps {
   closeDelay?: number;
   width?: number;
   className?: string;
+  /** Anchor flows inline with surrounding text instead of taking the full row. */
+  inline?: boolean;
 }
 
-export function HoverCard({ children, content, side = "bottom", align = "start", openDelay = 600, closeDelay = 300, width = 300, className = "" }: HoverCardProps) {
+export function HoverCard({ children, content, side = "bottom", align = "start", openDelay = 600, closeDelay = 300, width = 300, className = "", inline = false }: HoverCardProps) {
   const reduced = useInteractionReducedMotion();
   const anchor = React.useRef<HTMLSpanElement>(null);
   const surface = React.useRef<HTMLDivElement>(null);
@@ -68,7 +70,7 @@ export function HoverCard({ children, content, side = "bottom", align = "start",
     <>
       <span
         ref={anchor}
-        className="inline-block w-full"
+        className={inline ? "inline" : "inline-block w-full"}
         onPointerEnter={enter}
         onPointerLeave={leave}
         onFocus={(e) => {

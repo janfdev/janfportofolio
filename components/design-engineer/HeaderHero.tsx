@@ -170,6 +170,7 @@ export function HeaderHero() {
         <p>
           Connect with me on{" "}
           <HoverCard
+            inline
             width={300}
             content={
               <ProfileCard
@@ -191,6 +192,7 @@ export function HeaderHero() {
           </HoverCard>
           ,{" "}
           <HoverCard
+            inline
             width={300}
             content={
               <ProfileCard
@@ -212,6 +214,7 @@ export function HeaderHero() {
           </HoverCard>
           , or reach me directly via{" "}
           <HoverCard
+            inline
             width={300}
             content={
               <ProfileCard
