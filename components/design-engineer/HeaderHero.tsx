@@ -4,7 +4,8 @@ import * as React from "react";
 import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Check, Copy } from "lucide-react";
+import { Check, Copy, Download } from "lucide-react";
+import { toast } from "@/components/toast-stack";
 import { DATA } from "@/lib/data/resume";
 import { ContactDock } from "./ContactDock";
 import { ModeToggle } from "@/components/mode-toggle";
@@ -239,6 +240,23 @@ export function HeaderHero() {
           </HoverCard>
           .
         </p>
+      </div>
+
+      {/* Download CV: toast only for now, the CV is still being polished */}
+      <div className="mt-6">
+        <button
+          type="button"
+          onClick={() =>
+            toast.info("CV coming soon", {
+              description:
+                "I'm still polishing my CV. Meanwhile, connect with me on LinkedIn or via email.",
+            })
+          }
+          className="inline-flex min-h-11 items-center gap-2 rounded-full border border-[var(--color-border)] bg-[var(--color-bg-subtle)] px-4 py-2 text-[13.5px] font-medium text-[var(--color-fg)] transition-colors hover:border-[var(--color-border-strong)] hover:bg-[var(--color-bg-muted)] cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+        >
+          <Download className="size-4" aria-hidden="true" />
+          Download CV
+        </button>
       </div>
     </header>
   );
