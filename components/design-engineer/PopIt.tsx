@@ -179,7 +179,7 @@ export function PopIt() {
         </div>
 
         {/* Board tray */}
-        <div className="rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5">
+        <div className="rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg-muted)] p-4 sm:p-5">
           <div
             className="grid grid-cols-6 gap-2.5 sm:gap-3"
             role="group"
@@ -206,7 +206,7 @@ export function PopIt() {
                 )}
                 style={{
                   background: isPopped
-                    ? "radial-gradient(circle at 50% 60%, rgba(0,0,0,0.12), transparent 62%), var(--color-bg-muted)"
+                    ? "radial-gradient(circle at 50% 60%, rgba(0,0,0,0.20), transparent 62%), var(--color-bg-subtle)"
                     : "radial-gradient(circle at 34% 26%, rgba(255,255,255,0.8), transparent 42%), linear-gradient(160deg, var(--color-bg), var(--color-bg-muted))",
                 }}
               >
