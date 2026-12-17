@@ -9,6 +9,9 @@ import { cn } from "@/lib/utils";
  * Matte monochrome bubbles in the site's editorial language; color lives
  * only in the center dot, using the dock palette. Sound is synthesized
  * (no assets), pitch climbs as the board empties.
+ * Layout audited with better-ui / better-layout / better-typography:
+ * concentric radii (28 card > 20 tray), tabular HUD numbers, one
+ * centered column aligned with the page grid.
  */
 
 const ROW_COLORS = ["#0284c7", "#7c3aed", "#059669", "#d97706", "#0284c7", "#7c3aed"];
@@ -147,6 +150,12 @@ export function PopIt() {
     setMessage("Start anywhere.");
   };
 
+  const stats = [
+    { label: "Popped", value: `${poppedCount}/${TOTAL}` },
+    { label: "Time", value: formatTime(seconds) },
+    { label: "Best", value: best === null ? "—" : formatTime(best) },
+  ];
+
   return (
     <section aria-label="Pop it, a small interactive break" className="py-10">
       <canvas
@@ -154,101 +163,105 @@ export function PopIt() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[60]"
       />
-      <div className="flex flex-wrap gap-x-4 gap-y-1 border-y border-[var(--color-border)] py-2.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-fg-secondary)]">
-        <span>
-          Popped{" "}
-          <strong className="font-semibold text-[var(--color-fg)]">
-            {poppedCount}/{TOTAL}
-          </strong>
-        </span>
-        <span>
-          Time{" "}
-          <strong className="font-semibold text-[var(--color-fg)]">
-            {formatTime(seconds)}
-          </strong>
-        </span>
-        <span>
-          Best{" "}
-          <strong className="font-semibold text-[var(--color-fg)]">
-            {best === null ? "—" : formatTime(best)}
-          </strong>
-        </span>
-        <span aria-live="polite" className="normal-case tracking-normal">
-          {message}
-        </span>
-      </div>
-
-      <div className="mx-auto mt-5 max-w-[380px]">
-        <div className="grid grid-cols-6 gap-3 sm:gap-3.5" role="group" aria-label="Pop-it board">
-          {popped.map((isPopped, index) => (
-            <button
-              key={index}
-              type="button"
-              onClick={() => pop(index)}
-              aria-label={
-                isPopped
-                  ? `Bubble ${index + 1}, popped`
-                  : `Pop bubble ${index + 1}`
-              }
-              aria-pressed={isPopped}
-              className={cn(
-                "group relative aspect-square rounded-full border border-[var(--color-border)]",
-                "transition-[transform,box-shadow] duration-150 ease-out",
-                "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]",
-                isPopped
-                  ? "scale-[0.94] cursor-default shadow-[inset_0_8px_16px_rgba(0,0,0,0.16),inset_0_-2px_4px_rgba(255,255,255,0.35)]"
-                  : "cursor-pointer shadow-[inset_0_-8px_14px_rgba(0,0,0,0.08),inset_0_4px_6px_rgba(255,255,255,0.55),0_6px_14px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 active:scale-90 motion-safe:active:duration-75"
-              )}
-              style={{
-                background: isPopped
-                  ? "radial-gradient(circle at 50% 60%, rgba(0,0,0,0.12), transparent 62%), var(--color-bg-muted)"
-                  : "radial-gradient(circle at 34% 26%, rgba(255,255,255,0.8), transparent 42%), linear-gradient(160deg, var(--color-bg), var(--color-bg-muted))",
-              }}
-            >
-              <span
-                aria-hidden="true"
-                className={cn(
-                  "absolute rounded-full transition-all duration-150",
-                  isPopped ? "inset-[44%] opacity-35" : "inset-[38%] opacity-90"
-                )}
-                style={{ background: ROW_COLORS[Math.floor(index / 6)] }}
-              />
-            </button>
+      <div className="mx-auto max-w-[440px] rounded-[28px] border border-[var(--color-border)] bg-[var(--color-bg-subtle)] p-5 shadow-[var(--shadow-float)] sm:p-6">
+        {/* HUD: three stats, tabular so digits never jitter */}
+        <div className="grid grid-cols-3 gap-3 pb-4">
+          {stats.map((stat) => (
+            <div key={stat.label} className="text-center">
+              <div className="font-mono text-[10px] font-medium uppercase tracking-[0.12em] text-[var(--color-fg-secondary)]">
+                {stat.label}
+              </div>
+              <div className="mt-0.5 text-[17px] font-semibold tabular-nums text-[var(--color-fg)]">
+                {stat.value}
+              </div>
+            </div>
           ))}
         </div>
-        <div
-          className="mt-5 h-[2px] overflow-hidden bg-[var(--color-border)]"
-          role="progressbar"
-          aria-valuemin={0}
-          aria-valuemax={TOTAL}
-          aria-valuenow={poppedCount}
-          aria-label="Bubbles popped"
-        >
-          <div
-            className="h-full bg-[var(--color-fg)] transition-[width] duration-300"
-            style={{ width: `${(poppedCount / TOTAL) * 100}%` }}
-          />
-        </div>
-      </div>
 
-      <div className="mt-4 flex items-center justify-end gap-3">
-        <span className="flex gap-2">
-          <button
-            type="button"
-            onClick={() => setMuted((m) => !m)}
-            aria-pressed={muted}
-            className="rounded-full border border-[var(--color-border)] px-4 py-1.5 text-[12px] font-semibold text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] cursor-pointer"
+        {/* Board tray */}
+        <div className="rounded-[20px] border border-[var(--color-border)] bg-[var(--color-bg)] p-4 sm:p-5">
+          <div
+            className="grid grid-cols-6 gap-2.5 sm:gap-3"
+            role="group"
+            aria-label="Pop-it board"
           >
-            {muted ? "Sound off" : "Sound on"}
-          </button>
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-full border border-[var(--color-border)] bg-[var(--color-fg)] px-4 py-1.5 text-[12px] font-semibold text-[var(--color-fg-inverse)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)] cursor-pointer"
+            {popped.map((isPopped, index) => (
+              <button
+                key={index}
+                type="button"
+                onClick={() => pop(index)}
+                aria-label={
+                  isPopped
+                    ? `Bubble ${index + 1}, popped`
+                    : `Pop bubble ${index + 1}`
+                }
+                aria-pressed={isPopped}
+                className={cn(
+                  "group relative aspect-square rounded-full border border-transparent",
+                  "transition-[transform,box-shadow] duration-150 ease-out",
+                  "focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]",
+                  isPopped
+                    ? "scale-[0.94] cursor-default shadow-[inset_0_8px_16px_rgba(0,0,0,0.16),inset_0_-2px_4px_rgba(255,255,255,0.35)]"
+                    : "cursor-pointer shadow-[inset_0_-8px_14px_rgba(0,0,0,0.08),inset_0_4px_6px_rgba(255,255,255,0.55),0_6px_14px_rgba(0,0,0,0.07)] hover:-translate-y-0.5 active:scale-90 motion-safe:active:duration-75"
+                )}
+                style={{
+                  background: isPopped
+                    ? "radial-gradient(circle at 50% 60%, rgba(0,0,0,0.12), transparent 62%), var(--color-bg-muted)"
+                    : "radial-gradient(circle at 34% 26%, rgba(255,255,255,0.8), transparent 42%), linear-gradient(160deg, var(--color-bg), var(--color-bg-muted))",
+                }}
+              >
+                <span
+                  aria-hidden="true"
+                  className={cn(
+                    "absolute rounded-full transition-all duration-150",
+                    isPopped ? "inset-[44%] opacity-35" : "inset-[38%] opacity-90"
+                  )}
+                  style={{ background: ROW_COLORS[Math.floor(index / 6)] }}
+                />
+              </button>
+            ))}
+          </div>
+          <div
+            className="mt-4 h-[2px] overflow-hidden rounded-full bg-[var(--color-border)]"
+            role="progressbar"
+            aria-valuemin={0}
+            aria-valuemax={TOTAL}
+            aria-valuenow={poppedCount}
+            aria-label="Bubbles popped"
           >
-            Flip board
-          </button>
-        </span>
+            <div
+              className="h-full rounded-full bg-[var(--color-fg)] transition-[width] duration-300"
+              style={{ width: `${(poppedCount / TOTAL) * 100}%` }}
+            />
+          </div>
+        </div>
+
+        {/* Status + controls */}
+        <div className="flex items-center justify-between gap-3 pt-4">
+          <span
+            aria-live="polite"
+            className="text-[12px] text-[var(--color-fg-secondary)]"
+          >
+            {message}
+          </span>
+          <span className="flex shrink-0 gap-2">
+            <button
+              type="button"
+              onClick={() => setMuted((m) => !m)}
+              aria-pressed={muted}
+              className="min-h-[36px] cursor-pointer rounded-full border border-[var(--color-border)] bg-[var(--color-bg)] px-4 text-[12px] font-semibold text-[var(--color-fg)] transition-colors hover:bg-[var(--color-bg-muted)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+            >
+              {muted ? "Sound off" : "Sound on"}
+            </button>
+            <button
+              type="button"
+              onClick={reset}
+              className="min-h-[36px] cursor-pointer rounded-full bg-[var(--color-fg)] px-4 text-[12px] font-semibold text-[var(--color-fg-inverse)] transition-[opacity,transform] duration-150 hover:opacity-90 active:scale-[0.96] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--color-focus)]"
+            >
+              Flip board
+            </button>
+          </span>
+        </div>
       </div>
     </section>
   );
