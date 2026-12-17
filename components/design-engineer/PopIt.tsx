@@ -154,19 +154,7 @@ export function PopIt() {
         aria-hidden="true"
         className="pointer-events-none fixed inset-0 z-[60]"
       />
-      <div className="flex items-center justify-between font-mono text-[11px] font-medium uppercase tracking-[0.1em] text-[var(--color-fg-secondary)]">
-        <span>{"// break time"}</span>
-        <span>36 bubbles</span>
-      </div>
-      <h2 className="mt-2 font-serif text-[26px] font-medium leading-[1.15] tracking-[-0.01em] text-[var(--color-fg)]">
-        Pop it.
-      </h2>
-      <p className="mt-1 max-w-[44ch] text-[13px] leading-[1.6] text-[var(--color-fg-secondary)]">
-        A small pause between the work. Clear the board, flip it, go again.
-        Sound on.
-      </p>
-
-      <div className="mt-4 flex flex-wrap gap-x-4 gap-y-1 border-y border-[var(--color-border)] py-2.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-fg-secondary)]">
+      <div className="flex flex-wrap gap-x-4 gap-y-1 border-y border-[var(--color-border)] py-2.5 font-mono text-[11px] uppercase tracking-[0.04em] text-[var(--color-fg-secondary)]">
         <span>
           Popped{" "}
           <strong className="font-semibold text-[var(--color-fg)]">
@@ -243,10 +231,7 @@ export function PopIt() {
         </div>
       </div>
 
-      <div className="mt-4 flex items-center justify-between gap-3">
-        <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-[var(--color-fg-secondary)]">
-          rizqinoorfauzan.my.id
-        </span>
+      <div className="mt-4 flex items-center justify-end gap-3">
         <span className="flex gap-2">
           <button
             type="button"
