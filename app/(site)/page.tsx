@@ -12,6 +12,7 @@ import {
 import { ShippingInPublic } from "@/components/design-engineer/ShippingInPublic";
 import { ToolsIUse } from "@/components/design-engineer/ToolsIUse";
 import { Footer } from "@/components/design-engineer/Footer";
+import { PopIt } from "@/components/design-engineer/PopIt";
 
 export default function Home() {
   return (
@@ -26,6 +27,7 @@ export default function Home() {
         <EducationSection />
         <ShippingInPublic />
         <ToolsIUse />
+        <PopIt />
         <Footer />
       </main>
     </div>
